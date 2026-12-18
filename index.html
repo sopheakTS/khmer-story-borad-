@@ -1,136 +1,3423 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <!-- Metadata & Responsive Viewport -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>@khmer-comic-short Studio — 2D Anime ASMR & Slow Healing</title>
 
-🍜
-@khmer-comic-short Studio
-v3 Full
-2D Anime / Ghibli ASMR & Slow Healing • គ្មានសំឡេងនិយាយ • គ្មាន Lip-Sync
-⏱ 0.0s | 🎞 0 clips
-🌙
-⚙️ កំណត់ 🧩 4×4 🎬 វីដេអូ 📱 ផ្គុំ 📦 Export
-✨ គំរូរួចស្រេច (Presets)
-🎲 ចៃដន្យរឿងថ្មី
+  <!-- Google Fonts: Inter & Kantumruy Pro for crisp Khmer + English typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Kantumruy+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-⚙️ កំណត់សាច់រឿង & ប្លង់
-ទម្រង់វីដេអូ (Mode)
-🔥 Fast Food ASMR
-កាត់ញាប់ / សំឡេងម្ហូប
-🌿 Slow Healing
-ស្ងប់ស្ងាត់ / ធម្មជាតិ
-ចំណងជើងខ្មែរ
-English Title (សម្រាប់ Prompt & Filename)
-ខ្នាតវីដេអូ (Ratio)
-              9:16 (TikTok / Reels)
-              16:9 (YouTube)
-              1:1 (Square)
-            
-ចំនួនប្លង់ (Shots)
-              6 ប្លង់
-              8 ប្លង់
-              9 ប្លង់
-              12 ប្លង់
-              16 ប្លង់ (ពេញ Grid 4×4)
-            
-🧭 ចាក់សោទិសដៅឆ្វេង–ស្តាំ (180° Axis Lock) 🎲
-            ⬅ តួនៅឆ្វេង → បែរស្តាំ | បង្អួច & ចង្ក្រាននៅស្តាំ
-            ➡ តួនៅស្តាំ → បែរឆ្វេង | បង្អួច & ចង្ក្រាននៅឆ្វេង
-            ⬇ មុំពីមុខ / លើចុះ (POV) | ពន្លឺចូលពីឆ្វេងលើ
-          
-ផ្ដោតជិតៗ (Tight Close-Up/Macro) — ដកតួ/អៀម/ចង្ក្រាន/ជញ្ជាំងចេញពីប្លង់ជិត កុំឱ្យ AI ថយក្រោយ ញែកដំណាក់កាលគ្រឿង (Phase Lock) — កុំឱ្យបាយ/សាច់ឆ្អិនលេចលើតុពេលកំពុងហាន់ ឬចូលចានលាងបន្លែ
-☀️ ពន្លឺ & បរិយាកាស (Lighting Lock) 🎲
-👤 តួអង្គ / ដៃ & សម្លៀកបំពាក់ (Character Lock) 🎲
-🏡 ទីតាំង & ផ្ទៃខាងក្រោយ (Setting Lock) 🎲
-🎨 រចនាបថគំនូរ (Art Style) 🎲
-គ្រឿងផ្សំ & សម្ភារៈស្នូល (Props)
-🔄 បង្កើតឡើងវិញ 🎲 ប្ដូរស្ទីលចៃដន្យ
-🧩 មើល Prompt 4×4 🎬 ដាក់វីដេអូ & ផ្គុំ →
-រយៈពេលសរុប
-0.0s
-ប្លង់ប្រើ
-0
-មធ្យម/ប្លង់
-0.0s
-🧩 Master 4×4 🎬 Prompts & Flow 📱 Preview & ផ្គុំ 📦 Publish & Export
-🧩 Master 4×4 Storyboard Grid (កាត់រូប 16 ប្លង់ស្វ័យប្រវត្តិ)
-Copy Grid Prompt ខាងក្រោមទៅបង្កើតរូបក្នុង Gemini / Imagen / Google Flow រួច Upload ឬ Paste (Ctrl+V) មកទីនេះ។
-🧭 តួឆ្វេង → បង្អួចស្តាំ
-🖼 Upload រូប 4×4 ពី AI ⬇ ទាញយកប្លង់ទាំង 16 ✕ ដករូប
-✂️ កាត់គែមសជុំវិញប្រឡោះ: 1.50%
-⚠️ រូបដំបូងគឺជារូបគ្រោង (Wireframe) សម្រាប់មើលប្លង់ប៉ុណ្ណោះ — ចុចលើប្រឡោះណាមួយដើម្បីកែប្លង់ ឬកំណត់វិនាទី।
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- JSZip CDN for reliable 1-click download of all 16 sliced panels as a single .zip -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script>
+    // Configure cozy Ghibli-inspired neutral & warm design tokens
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Kantumruy Pro"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'monospace']
+          },
+          colors: {
+            cream: {
+              50: '#FCF9F3',
+              100: '#F6EFE2',
+              200: '#ECE1CC',
+              300: '#DCCBB0',
+              400: '#C7AF8D'
+            },
+            espresso: {
+              700: '#49392E',
+              800: '#31251D',
+              900: '#211812',
+              950: '#16100C'
+            },
+            terracotta: {
+              400: '#DC7552',
+              500: '#C85E3B',
+              600: '#AC4B2B'
+            },
+            amberwarm: {
+              300: '#F7C970',
+              400: '#EBA93E',
+              500: '#D48F22'
+            },
+            matcha: {
+              500: '#558B50',
+              600: '#43703F'
+            }
+          }
+        }
+      }
+    };
+  </script>
 
-📋 Master 4×4 Grid Prompt (0-Credit Reference Lock)
-ចាក់សោតួអង្គ ទិសដៅឆ្វេង–ស្តាំ ពន្លឺ តុឈើ និងគ្រឿងផ្សំឱ្យដូចគ្នាទាំង 16 ប្លង់
-📋 Copy Grid Prompt
+  <style>
+    /* Global smooth rendering & zero horizontal scroll */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
 
-🎬 ដាក់វីដេអូពី Google Flow (Bulk Upload S01 → S16)
-រើសឯកសារ `.mp4 / .mov / .webm` ច្រើនម្ដង (ស្គាល់ឈ្មោះ `S01`, `S02`... ដោយស្វ័យប្រវត្តិ) ឬ Drag & Drop ដាក់លើកាតប្លង់ផ្ទាល់។
-0 វីដេអូ
-📂 Upload វីដេអូ Flow ទាំងអស់ 🗑 ដកវីដេអូទាំងអស់
+    body {
+      background-image: radial-gradient(rgba(199, 175, 141, 0.22) 1px, transparent 1px);
+      background-size: 20px 20px;
+    }
+    .dark body {
+      background-image: radial-gradient(rgba(220, 203, 176, 0.06) 1px, transparent 1px);
+    }
 
-Keyframes (No-Text) & Google Flow Prompts
-រាល់ Prompt មានតែចលនា + សំឡេង ASMR SFX សុទ្ធ (គ្មានសំឡេងនិយាយ)
-Copy Keyframes ទាំងអស់ Copy Flow ទាំងអស់
-⏱ ប្រវែងកាត់រួម: ✅ ប្រវែងពេញ (Full Clip) 1.5s 2.5s 4.0s
-ទាំងអស់ ⚡ Hook (S01–S02) 🔪 ដំណើរការ 🍽 បញ្ចប់ (Hero)
-＋ បន្ថែមប្លង់
+    /* Subtle Ken Burns motion for still image previews */
+    @keyframes kenBurnsZoomIn {
+      0% { transform: scale(1.0) translate(0%, 0%); }
+      100% { transform: scale(1.12) translate(-1%, -1%); }
+    }
+    @keyframes kenBurnsZoomOut {
+      0% { transform: scale(1.12) translate(1%, 0%); }
+      100% { transform: scale(1.0) translate(0%, 0%); }
+    }
+    @keyframes kenBurnsPanRight {
+      0% { transform: scale(1.12) translate(-3%, 0%); }
+      100% { transform: scale(1.12) translate(3%, 0%); }
+    }
+    @keyframes kenBurnsPanLeft {
+      0% { transform: scale(1.12) translate(3%, 0%); }
+      100% { transform: scale(1.12) translate(-3%, 0%); }
+    }
+    .kb-anim-0 { animation: kenBurnsZoomIn var(--kb-dur, 4s) ease-out forwards; }
+    .kb-anim-1 { animation: kenBurnsPanRight var(--kb-dur, 4s) ease-in-out forwards; }
+    .kb-anim-2 { animation: kenBurnsZoomOut var(--kb-dur, 4s) ease-out forwards; }
+    .kb-anim-3 { animation: kenBurnsPanLeft var(--kb-dur, 4s) ease-in-out forwards; }
+    @keyframes shotFadeIn {
+      0% { opacity: 0.25; }
+      100% { opacity: 1; }
+    }
+    .shot-fade-in { animation: shotFadeIn 0.35s ease-out forwards; }
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(155, 130, 105, 0.55);
+    }
 
+    /* Range slider polish */
+    input[type="range"] {
+      accent-color: #C85E3B;
+    }
 
-S01 • 4.0s ASMR
-...
-🔊 ...
-⏮ ▶ ចាក់មើល (Play) ⏹ ⏭
-🎛 ជម្រើសចាក់ & ផ្គុំវីដេអូ
-យកប្រវែងពេញវីដេអូ Flow (Full clip ឧ. 4.0s) រំលងប្លង់គ្មានវីដេអូ (Skip missing e.g. S15) ប្រើសំឡេង ASMR ដើមពីវីដេអូ Flow លាក់អក្សរលើ Preview (Clean Frame)
-🎵 សំឡេងផ្ទាល់ខ្លួន (សម្រាប់រូបទទេ / ASMR) ✕ ដក
-📂 Upload សំឡេង (.mp3 / .wav / .m4a) មិនទាន់មានសំឡេងទេ
-🔊 កម្រិត: 85%
-🎞 ផ្គុំ & ទាញយកវីដេអូផ្ទាល់ក្នុង Browser (720p)
-ផ្គុំវីដេអូ Flow ជាមួយសំឡេង ASMR ដើម ចេញជា `.mp4` ឬ `.webm` ភ្លាមៗ!
-⬇ ផ្គុំ & ទាញយក បញ្ឈប់
-កំពុងត្រៀម... 0%
+    /* Preview frame aspect helper */
+    .preview-ratio-9-16 { aspect-ratio: 9 / 16; max-width: 300px; }
+    .preview-ratio-16-9 { aspect-ratio: 16 / 9; max-width: 100%; }
+    .preview-ratio-1-1  { aspect-ratio: 1 / 1;  max-width: 360px; }
+  </style>
+</head>
+<body class="bg-cream-100 text-espresso-900 dark:bg-espresso-950 dark:text-cream-100 min-h-screen transition-colors duration-200 antialiased">
 
-📊 Timeline កាត់ប្លង់ សរុប 0.0s • 0 cuts
+  <!-- Toast Notification Container (No alert()/confirm() ever) -->
+  <div id="toastBox" class="fixed top-4 right-4 z-[90] flex flex-col gap-2 pointer-events-none max-w-[90vw]"></div>
 
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 backdrop-blur-md bg-cream-50/90 dark:bg-espresso-900/90 border-b border-cream-300 dark:border-espresso-800 shadow-sm">
+    <div class="max-w-7xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Brand Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br from-terracotta-500 to-amberwarm-400 text-white flex items-center justify-center shadow-md shrink-0 text-lg font-extrabold">
+          🍜
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <h1 class="text-sm sm:text-base font-extrabold tracking-tight truncate">@khmer-comic-short Studio</h1>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-matcha-500/15 text-matcha-600 dark:text-emerald-300 border border-matcha-500/30">v3 Full</span>
+          </div>
+          <p class="text-[11px] opacity-75 truncate">2D Anime / Ghibli ASMR &amp; Slow Healing • គ្មានសំឡេងនិយាយ • គ្មាន Lip-Sync</p>
+        </div>
+      </div>
 
-💻 FFmpeg Command (1080×1920 • `-14 LUFS`) Copy
+      <!-- Quick Header Stats + Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <div class="hidden md:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cream-100 dark:bg-espresso-800 border border-cream-300 dark:border-espresso-700 text-[11px] font-mono">
+          <span>⏱ <strong id="headerStatDur">0.0s</strong></span>
+          <span class="opacity-40">|</span>
+          <span>🎞 <strong id="headerStatVids">0</strong> clips</span>
+        </div>
+        <button id="btnToggleTheme" type="button" title="ប្ដូរពន្លឺ ងងឹត/ភ្លឺ" class="p-2.5 rounded-xl bg-cream-100 hover:bg-cream-200 dark:bg-espresso-800 dark:hover:bg-espresso-700 border border-cream-300 dark:border-espresso-700 transition min-w-[40px] min-h-[40px] flex items-center justify-center text-sm">
+          🌙
+        </button>
+      </div>
+    </div>
+    <!-- Mobile Quick-Jump Nav Bar (stays clear of bottom floating button) -->
+    <nav class="lg:hidden border-t border-cream-300/70 dark:border-espresso-800 px-2.5 py-1.5 bg-cream-50/95 dark:bg-espresso-900/95">
+      <div class="grid grid-cols-5 gap-1">
+        <button type="button" data-jump-tab="config" class="py-1.5 px-1 rounded-lg text-[10px] font-bold bg-cream-100 dark:bg-espresso-800 text-espresso-900 dark:text-cream-100 border border-cream-300 dark:border-espresso-700 transition text-center truncate">⚙️ កំណត់</button>
+        <button type="button" data-jump-tab="grid" class="py-1.5 px-1 rounded-lg text-[10px] font-extrabold bg-terracotta-500 text-white shadow-sm transition text-center truncate">🧩 4×4</button>
+        <button type="button" data-jump-tab="prompts" class="py-1.5 px-1 rounded-lg text-[10px] font-bold bg-cream-100 dark:bg-espresso-800 text-espresso-900 dark:text-cream-100 border border-cream-300 dark:border-espresso-700 transition text-center truncate">🎬 វីដេអូ</button>
+        <button type="button" data-jump-tab="preview" class="py-1.5 px-1 rounded-lg text-[10px] font-bold bg-cream-100 dark:bg-espresso-800 text-espresso-900 dark:text-cream-100 border border-cream-300 dark:border-espresso-700 transition text-center truncate">📱 ផ្គុំ</button>
+        <button type="button" data-jump-tab="export" class="py-1.5 px-1 rounded-lg text-[10px] font-bold bg-cream-100 dark:bg-espresso-800 text-espresso-900 dark:text-cream-100 border border-cream-300 dark:border-espresso-700 transition text-center truncate">📦 Export</button>
+      </div>
+    </nav>
+  </header>
 
-✅ បញ្ជីត្រួតពិនិត្យមុនបង្ហោះ (QC)
+  <!-- Main Workspace Layout -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 pt-4 sm:pt-5 pb-28 sm:pb-8 grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5">
 
-📣 Caption & Hashtags (KH + EN)
-Copy
+    <!-- Left Panel: Project Config & Presets -->
+    <aside id="configSection" class="lg:col-span-4 space-y-4 scroll-mt-28">
 
-💾 ទាញយកឯកសារគម្រោង (UTF-8 BOM — មិនខូចអក្សរខ្មែរ)
-រក្សាទុកក្នុង `projects/asmr_shorts/<slug>/` នៅលើកុំព្យូទ័រ។
-📄 prompts.md 📊 edit_timeline.csv 🧩 grid_prompt.txt 📣 publish_pack.txt 🤖 SKILL.md (ថ្មី)
-កែប្រែប្លង់ S01
-✕
-សកម្មភាព (ភាសាខ្មែរ)
-Action Description (English — for Keyframe & Flow Prompt)
-មុំកាមេរ៉ា
-              WIDE
-              MEDIUM
-              CLOSE-UP
-              MACRO
-              TOP-DOWN
-            
-វិនាទីកាត់ (s)
-រូប Wireframe
-              ទេសភាព
-              ដើរ
-              ដៃត្រៀមគ្រឿង
-              កាំបិតហាន់
-              វាយទឹកជ្រលក់
-              ភ្លើងធ្យូង
-              ខ្ទះឆា/អាំង
-              ចាក់ទឹក/តែ
-              ដាក់ទឹកសុស
-              ដាក់បាយ/ចាន
-              ផ្សែងហុយ
-              រៀបលើចាន
-              បេះស្លឹក
-              ក្រេបញញឹម
-              ភ្លៀង
-              Hero ចុងក្រោយ
-            
-ជ្រើសលឿន: 1.2s 2.0s 3.0s 4.0s Full Clip
-សំឡេង ASMR SFX (English cue)
-🗑 លុបប្លង់នេះ
-បោះបង់ 💾 រក្សាទុក
+      <!-- Quick Presets & Full Story Randomizer -->
+      <section class="rounded-2xl bg-cream-50/95 dark:bg-espresso-900/95 border border-cream-300 dark:border-espresso-800 p-3.5 shadow-sm space-y-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-xs sm:text-sm font-extrabold flex items-center gap-1.5">✨ គំរូរួចស្រេច (Presets)</h2>
+          <button id="btnRandomAll" type="button" class="px-2.5 py-1.5 rounded-xl bg-amberwarm-400 hover:bg-amberwarm-500 text-espresso-950 text-[11px] font-extrabold shadow-sm transition active:scale-95 flex items-center gap-1">
+            🎲 ចៃដន្យរឿងថ្មី
+          </button>
+        </div>
+        <div id="presetButtons" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-2 gap-2"></div>
+      </section>
+
+      <!-- Project Parameters Form -->
+      <section class="rounded-2xl bg-cream-50/95 dark:bg-espresso-900/95 border border-cream-300 dark:border-espresso-800 p-4 shadow-sm space-y-3">
+        <h2 class="text-sm font-extrabold flex items-center gap-1.5">⚙️ កំណត់សាច់រឿង &amp; ប្លង់</h2>
+
+        <!-- Mode Selector -->
+        <div>
+          <label class="block text-[11px] font-bold mb-1.5 opacity-85">ទម្រង់វីដេអូ (Mode)</label>
+          <div class="grid grid-cols-2 gap-2">
+            <button id="btnModeAsmr" type="button" class="px-2.5 py-2.5 rounded-xl border-2 border-terracotta-500 bg-terracotta-500/12 text-left transition min-h-[54px]">
+              <div class="text-xs font-extrabold">🔥 Fast Food ASMR</div>
+              <div class="text-[10px] opacity-75">កាត់ញាប់ / សំឡេងម្ហូប</div>
+            </button>
+            <button id="btnModeHealing" type="button" class="px-2.5 py-2.5 rounded-xl border border-cream-300 dark:border-espresso-700 bg-cream-50 dark:bg-espresso-950 text-left transition min-h-[54px] opacity-75 hover:opacity-100">
+              <div class="text-xs font-extrabold">🌿 Slow Healing</div>
+              <div class="text-[10px] opacity-75">ស្ងប់ស្ងាត់ / ធម្មជាតិ</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Titles -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5">
+          <div>
+            <label for="inputTitleKm" class="block text-[11px] font-semibold mb-1 opacity-85">ចំណងជើងខ្មែរ</label>
+            <input id="inputTitleKm" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+          </div>
+          <div>
+            <label for="inputTitleEn" class="block text-[11px] font-semibold mb-1 opacity-85">English Title (សម្រាប់ Prompt &amp; Filename)</label>
+            <input id="inputTitleEn" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+          </div>
+        </div>
+
+        <!-- Ratio & Shot Count -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="selectRatio" class="block text-[11px] font-semibold mb-1 opacity-85">ខ្នាតវីដេអូ (Ratio)</label>
+            <select id="selectRatio" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+              <option value="9:16">9:16 (TikTok / Reels)</option>
+              <option value="16:9">16:9 (YouTube)</option>
+              <option value="1:1">1:1 (Square)</option>
+            </select>
+          </div>
+          <div>
+            <label for="selectShotCount" class="block text-[11px] font-semibold mb-1 opacity-85">ចំនួនប្លង់ (Shots)</label>
+            <select id="selectShotCount" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+              <option value="6">6 ប្លង់</option>
+              <option value="8">8 ប្លង់</option>
+              <option value="9">9 ប្លង់</option>
+              <option value="12">12 ប្លង់</option>
+              <option value="16" selected>16 ប្លង់ (ពេញ Grid 4×4)</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Visual Lock Fields -->
+        <div>
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="selectAxisLock" class="text-[11px] font-semibold opacity-85">🧭 ចាក់សោទិសដៅឆ្វេង–ស្តាំ (180° Axis Lock)</label>
+            <button id="btnRandomAxis" type="button" title="ចៃដន្យទិសដៅ" class="px-2 py-0.5 rounded-lg bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[10px] font-bold transition active:scale-95">🎲</button>
+          </div>
+          <select id="selectAxisLock" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-terracotta-500/50 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+            <option value="cook_left">⬅ តួនៅឆ្វេង → បែរស្តាំ | បង្អួច &amp; ចង្ក្រាននៅស្តាំ</option>
+            <option value="cook_right">➡ តួនៅស្តាំ → បែរឆ្វេង | បង្អួច &amp; ចង្ក្រាននៅឆ្វេង</option>
+            <option value="front_hands">⬇ មុំពីមុខ / លើចុះ (POV) | ពន្លឺចូលពីឆ្វេងលើ</option>
+          </select>
+          <div class="mt-2 space-y-1.5 rounded-xl bg-cream-100/80 dark:bg-espresso-950/70 border border-cream-300 dark:border-espresso-800 p-2.5 text-[11px]">
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input id="chkTightFraming" type="checkbox" checked class="mt-0.5 rounded">
+              <span><strong>ផ្ដោតជិតៗ (Tight Close-Up/Macro)</strong> — ដកតួ/អៀម/ចង្ក្រាន/ជញ្ជាំងចេញពីប្លង់ជិត កុំឱ្យ AI ថយក្រោយ</span>
+            </label>
+            <label class="flex items-start gap-2 cursor-pointer">
+              <input id="chkPhaseLock" type="checkbox" checked class="mt-0.5 rounded">
+              <span><strong>ញែកដំណាក់កាលគ្រឿង (Phase Lock)</strong> — កុំឱ្យបាយ/សាច់ឆ្អិនលេចលើតុពេលកំពុងហាន់ ឬចូលចានលាងបន្លែ</span>
+            </label>
+          </div>
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="selectLightingPreset" class="text-[11px] font-semibold opacity-85">☀️ ពន្លឺ &amp; បរិយាកាស (Lighting Lock)</label>
+            <button id="btnRandomLighting" type="button" title="ចៃដន្យពន្លឺ" class="px-2 py-0.5 rounded-lg bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[10px] font-bold transition active:scale-95">🎲</button>
+          </div>
+          <select id="selectLightingPreset" class="w-full px-2.5 py-2 rounded-xl bg-cream-100 dark:bg-espresso-800 border border-cream-300 dark:border-espresso-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-terracotta-500"></select>
+          <input id="inputLighting" type="text" placeholder="ឬវាយកែពន្លឺជាភាសាអង់គ្លេស..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="selectCharacterPreset" class="text-[11px] font-semibold opacity-85">👤 តួអង្គ / ដៃ &amp; សម្លៀកបំពាក់ (Character Lock)</label>
+            <button id="btnRandomCharacter" type="button" title="ចៃដន្យតួអង្គ" class="px-2 py-0.5 rounded-lg bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[10px] font-bold transition active:scale-95">🎲</button>
+          </div>
+          <select id="selectCharacterPreset" class="w-full px-2.5 py-2 rounded-xl bg-cream-100 dark:bg-espresso-800 border border-cream-300 dark:border-espresso-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-terracotta-500"></select>
+          <input id="inputCharacter" type="text" placeholder="ឬវាយកែតួអង្គ..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="selectSettingPreset" class="text-[11px] font-semibold opacity-85">🏡 ទីតាំង &amp; ផ្ទៃខាងក្រោយ (Setting Lock)</label>
+            <button id="btnRandomSetting" type="button" title="ចៃដន្យទីតាំង" class="px-2 py-0.5 rounded-lg bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[10px] font-bold transition active:scale-95">🎲</button>
+          </div>
+          <select id="selectSettingPreset" class="w-full px-2.5 py-2 rounded-xl bg-cream-100 dark:bg-espresso-800 border border-cream-300 dark:border-espresso-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-terracotta-500"></select>
+          <input id="inputSetting" type="text" placeholder="ឬវាយកែទីតាំង..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+        </div>
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <label for="selectStylePreset" class="text-[11px] font-semibold opacity-85">🎨 រចនាបថគំនូរ (Art Style)</label>
+            <button id="btnRandomStylePreset" type="button" title="ចៃដន្យរចនាបថ" class="px-2 py-0.5 rounded-lg bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[10px] font-bold transition active:scale-95">🎲</button>
+          </div>
+          <select id="selectStylePreset" class="w-full px-2.5 py-2 rounded-xl bg-cream-100 dark:bg-espresso-800 border border-cream-300 dark:border-espresso-700 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-terracotta-500"></select>
+          <input id="inputStyle" type="text" placeholder="ឬវាយកែរចនាបថ..." class="w-full px-3 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-500">
+        </div>
+        <div>
+          <label for="inputProps" class="block text-[11px] font-semibold mb-1 opacity-85">គ្រឿងផ្សំ &amp; សម្ភារៈស្នូល (Props)</label>
+          <textarea id="inputProps" rows="2" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs focus:outline-none focus:ring-2 focus:ring-terracotta-500"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="btnRegenerate" type="button" class="py-2.5 px-2.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold shadow-sm transition min-h-[42px] flex items-center justify-center gap-1 active:scale-95">
+            🔄 បង្កើតឡើងវិញ
+          </button>
+          <button id="btnRandomStyleOnly" type="button" class="py-2.5 px-2.5 rounded-xl bg-amberwarm-400 hover:bg-amberwarm-500 text-espresso-950 text-xs font-extrabold shadow-sm transition min-h-[42px] flex items-center justify-center gap-1 active:scale-95">
+            🎲 ប្ដូរស្ទីលចៃដន្យ
+          </button>
+        </div>
+
+        <!-- Mobile Direct Step Jump Buttons -->
+        <div class="lg:hidden grid grid-cols-2 gap-2 pt-1 border-t border-cream-300/70 dark:border-espresso-800">
+          <button type="button" data-jump-tab="grid" data-keep-style="true" class="py-2 px-2.5 rounded-xl bg-espresso-900 text-cream-50 dark:bg-cream-100 dark:text-espresso-900 text-[11px] font-extrabold shadow-sm active:scale-95">
+            🧩 មើល Prompt 4×4
+          </button>
+          <button type="button" data-jump-tab="prompts" data-keep-style="true" class="py-2 px-2.5 rounded-xl bg-matcha-500 hover:bg-matcha-600 text-white text-[11px] font-extrabold shadow-sm active:scale-95">
+            🎬 ដាក់វីដេអូ &amp; ផ្គុំ →
+          </button>
+        </div>
+      </section>
+
+      <!-- Project Summary Stats Card -->
+      <section class="rounded-2xl bg-cream-50/95 dark:bg-espresso-900/95 border border-cream-300 dark:border-espresso-800 p-3.5 shadow-sm">
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-cream-100 dark:bg-espresso-950 border border-cream-300/70 dark:border-espresso-800 py-2.5 px-2">
+            <div class="text-[10px] opacity-70 font-semibold">រយៈពេលសរុប</div>
+            <div id="statDuration" class="text-sm sm:text-base font-extrabold text-terracotta-500 font-mono mt-0.5">0.0s</div>
+          </div>
+          <div class="rounded-xl bg-cream-100 dark:bg-espresso-950 border border-cream-300/70 dark:border-espresso-800 py-2.5 px-2">
+            <div class="text-[10px] opacity-70 font-semibold">ប្លង់ប្រើ</div>
+            <div id="statShots" class="text-sm sm:text-base font-extrabold font-mono mt-0.5">0</div>
+          </div>
+          <div class="rounded-xl bg-cream-100 dark:bg-espresso-950 border border-cream-300/70 dark:border-espresso-800 py-2.5 px-2">
+            <div class="text-[10px] opacity-70 font-semibold">មធ្យម/ប្លង់</div>
+            <div id="statAvg" class="text-sm sm:text-base font-extrabold text-matcha-600 dark:text-emerald-300 font-mono mt-0.5">0.0s</div>
+          </div>
+        </div>
+      </section>
+    </aside>
+
+    <!-- Right Panel: Workspace Tabs (Master 4x4, Prompts & Video, Preview & Stitch, Export) -->
+    <section id="workspaceSection" class="lg:col-span-8 space-y-4 min-w-0 scroll-mt-28">
+      <!-- Primary 4-Tab Switcher -->
+      <div class="rounded-2xl bg-cream-200/80 dark:bg-espresso-900 border border-cream-300 dark:border-espresso-800 p-1.5 grid grid-cols-2 sm:grid-cols-4 gap-1.5 shadow-sm">
+        <button data-tab="grid" type="button" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold transition min-h-[42px] bg-white dark:bg-espresso-800 shadow-sm text-espresso-900 dark:text-cream-50">
+          🧩 Master 4×4
+        </button>
+        <button data-tab="prompts" type="button" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold transition min-h-[42px] opacity-70 hover:opacity-100">
+          🎬 Prompts &amp; Flow
+        </button>
+        <button data-tab="preview" type="button" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold transition min-h-[42px] opacity-70 hover:opacity-100">
+          📱 Preview &amp; ផ្គុំ
+        </button>
+        <button data-tab="export" type="button" class="tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold transition min-h-[42px] opacity-70 hover:opacity-100">
+          📦 Publish &amp; Export
+        </button>
+      </div>
+
+      <!-- TAB 1: MASTER 4x4 STORYBOARD GRID & AI IMAGE SLICER -->
+      <div id="tab-grid" class="tab-panel space-y-4">
+        <!-- Upload & Auto-Slice 4x4 Banner -->
+        <div id="gridDropZone" class="rounded-2xl bg-cream-50/95 dark:bg-espresso-900/95 border border-cream-300 dark:border-espresso-800 p-4 shadow-sm space-y-3 transition">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold flex items-center gap-1.5">🧩 Master 4×4 Storyboard Grid (កាត់រូប 16 ប្លង់ស្វ័យប្រវត្តិ)</h2>
+              <p class="text-[11px] opacity-75 mt-0.5">Copy <strong>Grid Prompt</strong> ខាងក្រោមទៅបង្កើតរូបក្នុង Gemini / Imagen / Google Flow រួច Upload ឬ Paste (Ctrl+V) មកទីនេះ។</p>
+            </div>
+            <span id="axisLockBadge" class="px-2.5 py-1 rounded-full bg-terracotta-500/12 border border-terracotta-500/35 text-terracotta-600 dark:text-terracotta-400 text-[10px] font-bold shrink-0">
+              🧭 តួឆ្វេង → បង្អួចស្តាំ
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-amberwarm-400 hover:bg-amberwarm-500 text-espresso-950 text-xs font-extrabold shadow-sm transition min-h-[40px] inline-flex items-center gap-1.5">
+              🖼 Upload រូប 4×4 ពី AI
+              <input id="inputGridImage" type="file" accept="image/*" class="hidden">
+            </label>
+            <button id="btnDownloadAllSlices" type="button" class="hidden px-3 py-2 rounded-xl bg-matcha-500 hover:bg-matcha-600 text-white text-xs font-bold shadow-sm transition min-h-[40px]">
+              ⬇ ទាញយកប្លង់ទាំង 16
+            </button>
+            <button id="btnClearGridImage" type="button" class="hidden px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-700 dark:text-red-300 text-xs font-bold transition min-h-[40px]">
+              ✕ ដករូប
+            </button>
+          </div>
+
+          <div id="gridTrimBar" class="hidden flex flex-wrap items-center gap-2.5 rounded-xl bg-cream-100 dark:bg-espresso-950 border border-cream-300 dark:border-espresso-800 px-3 py-2 text-[11px]">
+            <span class="font-semibold">✂️ កាត់គែមសជុំវិញប្រឡោះ:</span>
+            <input id="sliderGridTrim" type="range" min="0" max="5" step="0.25" value="1.5" class="flex-1 min-w-[120px] cursor-pointer">
+            <span id="gridTrimVal" class="font-mono font-bold w-12 text-right">1.50%</span>
+          </div>
+
+          <p class="text-[10px] opacity-65">⚠️ រូបដំបូងគឺជារូបគ្រោង (Wireframe) សម្រាប់មើលប្លង់ប៉ុណ្ណោះ — ចុចលើប្រឡោះណាមួយដើម្បីកែប្លង់ ឬកំណត់វិនាទី।</p>
+        </div>
+
+        <!-- 4x4 Interactive Panel Grid -->
+        <div id="masterGridContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
+
+        <!-- Master Grid Prompt Output Box -->
+        <div class="rounded-2xl bg-espresso-900 text-cream-100 border border-espresso-800 p-4 shadow-sm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs sm:text-sm font-extrabold">📋 Master 4×4 Grid Prompt (0-Credit Reference Lock)</h3>
+              <p class="text-[10px] opacity-75">ចាក់សោតួអង្គ ទិសដៅឆ្វេង–ស្តាំ ពន្លឺ តុឈើ និងគ្រឿងផ្សំឱ្យដូចគ្នាទាំង 16 ប្លង់</p>
+            </div>
+            <button id="btnCopyGridPrompt" type="button" class="px-3.5 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold shadow-sm transition min-h-[38px]">
+              📋 Copy Grid Prompt
+            </button>
+          </div>
+          <pre id="gridPromptText" class="rounded-xl bg-espresso-950/90 border border-espresso-800 p-3 text-[11px] font-mono leading-relaxed whitespace-pre-wrap break-words max-h-64 overflow-y-auto opacity-95"></pre>
+        </div>
+      </div>
+
+      <!-- TAB 2: KEYFRAMES, GOOGLE FLOW PROMPTS & BULK VIDEO UPLOAD -->
+      <div id="tab-prompts" class="tab-panel hidden space-y-4">
+        <!-- Bulk Video Upload Dropzone -->
+        <div id="bulkVideoDropZone" class="rounded-2xl bg-matcha-500/10 border-2 border-dashed border-matcha-500/45 p-4 space-y-2.5 transition">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <div>
+              <h2 class="text-sm font-extrabold text-matcha-600 dark:text-emerald-300">🎬 ដាក់វីដេអូពី Google Flow (Bulk Upload S01 → S16)</h2>
+              <p class="text-[11px] opacity-80">រើសឯកសារ `.mp4 / .mov / .webm` ច្រើនម្ដង (ស្គាល់ឈ្មោះ `S01`, `S02`... ដោយស្វ័យប្រវត្តិ) ឬ Drag &amp; Drop ដាក់លើកាតប្លង់ផ្ទាល់។</p>
+            </div>
+            <span id="uploadedVideoCountBadge" class="px-2.5 py-1 rounded-full bg-matcha-500/20 text-matcha-600 dark:text-emerald-300 text-[11px] font-extrabold font-mono shrink-0">0 វីដេអូ</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer px-3.5 py-2 rounded-xl bg-matcha-500 hover:bg-matcha-600 text-white text-xs font-extrabold shadow-sm transition min-h-[40px] inline-flex items-center gap-1.5">
+              📂 Upload វីដេអូ Flow ទាំងអស់
+              <input id="inputBulkVideos" type="file" accept="video/*" multiple class="hidden">
+            </label>
+            <button id="btnClearAllVideos" type="button" class="hidden px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-700 dark:text-red-300 text-xs font-bold transition min-h-[40px]">
+              🗑 ដកវីដេអូទាំងអស់
+            </button>
+          </div>
+          <div id="missingVideosAlert" class="hidden rounded-xl bg-amberwarm-400/20 border border-amberwarm-500/50 px-3 py-2 text-[11px] flex items-start gap-2"></div>
+        </div>
+
+        <!-- Prompt Copy & Quick Duration Controls -->
+        <div class="rounded-2xl bg-cream-50/95 dark:bg-espresso-900/95 border border-cream-300 dark:border-espresso-800 p-3.5 shadow-sm space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-extrabold">Keyframes (No-Text) &amp; Google Flow Prompts</h3>
+              <p class="text-[11px] opacity-75">រាល់ Prompt មានតែចលនា + សំឡេង ASMR SFX សុទ្ធ (គ្មានសំឡេងនិយាយ)</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button id="btnCopyAllKeyframes" type="button" class="px-3 py-2 rounded-xl bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[11px] font-bold transition min-h-[38px]">
+                Copy Keyframes ទាំងអស់
+              </button>
+              <button id="btnCopyAllFlow" type="button" class="px-3 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-[11px] font-extrabold shadow-sm transition min-h-[38px]">
+                Copy Flow ទាំងអស់
+              </button>
+            </div>
+          </div>
+
+          <!-- Quick Duration Row -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-2 border-t border-cream-300/70 dark:border-espresso-800">
+            <span class="text-[11px] font-bold opacity-75 mr-1">⏱ ប្រវែងកាត់រួម:</span>
+            <button id="btnFullClipQuick" type="button" class="px-2.5 py-1.5 rounded-lg bg-matcha-500 text-white text-[11px] font-bold shadow-sm transition min-h-[32px]">
+              ✅ ប្រវែងពេញ (Full Clip)
+            </button>
+            <button data-set-all-dur="1.5" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-cream-200 dark:bg-espresso-800 dark:hover:bg-espresso-700 border border-cream-300 dark:border-espresso-700 text-[11px] font-mono font-bold min-h-[32px]">1.5s</button>
+            <button data-set-all-dur="2.5" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-cream-200 dark:bg-espresso-800 dark:hover:bg-espresso-700 border border-cream-300 dark:border-espresso-700 text-[11px] font-mono font-bold min-h-[32px]">2.5s</button>
+            <button data-set-all-dur="4.0" type="button" class="px-2.5 py-1.5 rounded-lg bg-white hover:bg-cream-200 dark:bg-espresso-800 dark:hover:bg-espresso-700 border border-cream-300 dark:border-espresso-700 text-[11px] font-mono font-bold min-h-[32px]">4.0s</button>
+          </div>
+
+          <!-- Filter Chips + Add Shot -->
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button data-filter="all" type="button" class="filter-chip px-3 py-1.5 rounded-full text-[11px] font-bold bg-terracotta-500 text-white transition">ទាំងអស់</button>
+              <button data-filter="hook" type="button" class="filter-chip px-3 py-1.5 rounded-full text-[11px] font-bold bg-cream-200 dark:bg-espresso-800 transition">⚡ Hook (S01–S02)</button>
+              <button data-filter="mid" type="button" class="filter-chip px-3 py-1.5 rounded-full text-[11px] font-bold bg-cream-200 dark:bg-espresso-800 transition">🔪 ដំណើរការ</button>
+              <button data-filter="end" type="button" class="filter-chip px-3 py-1.5 rounded-full text-[11px] font-bold bg-cream-200 dark:bg-espresso-800 transition">🍽 បញ្ចប់ (Hero)</button>
+            </div>
+            <button id="btnAddShot" type="button" class="px-3 py-1.5 rounded-full bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[11px] font-extrabold transition">
+              ＋ បន្ថែមប្លង់
+            </button>
+          </div>
+        </div>
+
+        <!-- Shot Prompt & Video Cards List -->
+        <div id="shotsListContainer" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 3: PREVIEW 9:16 & IN-BROWSER VIDEO STITCHER -->
+      <div id="tab-preview" class="tab-panel hidden space-y-4">
+        <div class="rounded-2xl bg-cream-50/95 dark:bg-espresso-900/95 border border-cream-300 dark:border-espresso-800 p-4 shadow-sm grid grid-cols-1 md:grid-cols-12 gap-4 items-start">
+
+          <!-- Left: Simulated Phone Preview -->
+          <div class="md:col-span-5 flex flex-col items-center gap-3">
+            <div id="previewFrame" class="preview-ratio-9-16 w-full rounded-3xl overflow-hidden bg-black relative shadow-xl border-4 border-espresso-900 dark:border-espresso-700 select-none">
+              <div id="previewVisualLayer" class="w-full h-full relative"></div>
+              <video id="previewLiveVideo" class="hidden w-full h-full object-cover absolute inset-0 bg-black" playsinline></video>
+
+              <!-- Minimal Preview Overlay (hidden when Hide Preview Text is checked) -->
+              <div id="previewOverlayText" class="pointer-events-none absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/75 via-black/30 to-transparent text-white transition-opacity">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span id="previewShotBadge" class="px-2 py-0.5 rounded-full bg-black/60 font-mono text-[10px] font-bold">S01 • 4.0s</span>
+                  <span id="previewModePill" class="px-2 py-0.5 rounded-full bg-terracotta-500/85 text-[10px] font-bold">ASMR</span>
+                </div>
+                <div id="previewActionCaption" class="text-xs font-bold leading-snug drop-shadow">...</div>
+                <div id="previewSfxCue" class="text-[10px] font-mono opacity-85 truncate mt-0.5">🔊 ...</div>
+              </div>
+            </div>
+
+            <!-- Playback Controls -->
+            <div class="flex items-center justify-center gap-2 w-full">
+              <button id="btnPrevShot" type="button" class="px-3 py-2 rounded-xl bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-xs font-bold min-h-[40px]">⏮</button>
+              <button id="btnPlayToggle" type="button" class="flex-1 px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold shadow-sm min-h-[40px]">
+                ▶ ចាក់មើល (Play)
+              </button>
+              <button id="btnStopPlay" type="button" class="px-3 py-2 rounded-xl bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-xs font-bold min-h-[40px]">⏹</button>
+              <button id="btnNextShot" type="button" class="px-3 py-2 rounded-xl bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-xs font-bold min-h-[40px]">⏭</button>
+            </div>
+          </div>
+
+          <!-- Right: Options, Stitch Export & Timeline -->
+          <div class="md:col-span-7 space-y-3.5 min-w-0">
+            <!-- Stitcher Options -->
+            <div class="rounded-2xl bg-cream-100/80 dark:bg-espresso-950/75 border border-cream-300 dark:border-espresso-800 p-3.5 space-y-2 text-xs">
+              <div class="font-extrabold mb-1">🎛 ជម្រើសចាក់ &amp; ផ្គុំវីដេអូ</div>
+              <label class="inline-flex items-center gap-2 cursor-pointer w-full">
+                <input id="chkFullClip" type="checkbox" checked class="rounded">
+                <span>យកប្រវែងពេញវីដេអូ Flow (Full clip ឧ. 4.0s)</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer w-full">
+                <input id="chkSkipMissing" type="checkbox" checked class="rounded">
+                <span>រំលងប្លង់គ្មានវីដេអូ (Skip missing e.g. S15)</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer w-full">
+                <input id="chkUseVideoAudio" type="checkbox" checked class="rounded">
+                <span>ប្រើសំឡេង ASMR ដើមពីវីដេអូ Flow</span>
+              </label>
+              <label class="inline-flex items-center gap-2 cursor-pointer w-full">
+                <input id="chkHidePreviewText" type="checkbox" class="rounded">
+                <span>លាក់អក្សរលើ Preview (Clean Frame)</span>
+              </label>
+
+              <!-- Custom Background / ASMR Audio Track (for still images or extra SFX) -->
+              <div class="pt-2 mt-2 border-t border-cream-300/70 dark:border-espresso-800 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-extrabold">🎵 សំឡេងផ្ទាល់ខ្លួន (សម្រាប់រូបទទេ / ASMR)</span>
+                  <button id="btnClearCustomAudio" type="button" class="hidden px-2 py-0.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-700 dark:text-red-300 text-[10px] font-bold">✕ ដក</button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <label class="cursor-pointer px-3 py-1.5 rounded-xl bg-amberwarm-400 hover:bg-amberwarm-500 text-espresso-950 text-[11px] font-bold shadow-sm transition">
+                    📂 Upload សំឡេង (.mp3 / .wav / .m4a)
+                    <input id="inputCustomAudio" type="file" accept="audio/*" class="hidden">
+                  </label>
+                  <span id="customAudioName" class="text-[10px] font-mono opacity-75 truncate max-w-[180px]">មិនទាន់មានសំឡេងទេ</span>
+                </div>
+                <div class="flex items-center gap-2 text-[10px] font-mono">
+                  <span class="shrink-0 opacity-80">🔊 កម្រិត:</span>
+                  <input id="sliderAudioVol" type="range" min="0" max="1" step="0.05" value="0.85" class="flex-1 cursor-pointer">
+                  <span id="audioVolLabel" class="w-9 text-right font-bold">85%</span>
+                </div>
+                <audio id="customAudioEl" class="hidden" loop preload="auto"></audio>
+              </div>
+            </div>
+
+            <!-- In-Browser Video Export Box -->
+            <div class="rounded-2xl bg-matcha-500/10 border border-matcha-500/40 p-3.5 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-extrabold text-matcha-600 dark:text-emerald-300">🎞 ផ្គុំ &amp; ទាញយកវីដេអូផ្ទាល់ក្នុង Browser (720p)</div>
+                  <div class="text-[10px] opacity-80">ផ្គុំវីដេអូ Flow ជាមួយសំឡេង ASMR ដើម ចេញជា `.mp4` ឬ `.webm` ភ្លាមៗ!</div>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button id="btnExportVideo" type="button" class="px-3.5 py-2 rounded-xl bg-matcha-500 hover:bg-matcha-600 text-white text-xs font-extrabold shadow-sm transition min-h-[38px]">
+                    ⬇ ផ្គុំ &amp; ទាញយក
+                  </button>
+                  <button id="btnCancelRender" type="button" class="hidden px-2.5 py-2 rounded-xl bg-red-500/20 text-red-700 dark:text-red-300 text-xs font-bold min-h-[38px]">
+                    បញ្ឈប់
+                  </button>
+                </div>
+              </div>
+              <div id="exportProgressWrap" class="hidden space-y-1">
+                <div class="flex justify-between text-[11px] font-mono">
+                  <span id="exportProgressLabel">កំពុងត្រៀម...</span>
+                  <span id="exportProgressPct">0%</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-cream-200 dark:bg-espresso-800 overflow-hidden">
+                  <div id="exportProgressBar" class="h-full bg-matcha-500 rounded-full transition-all duration-150" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Timeline -->
+            <div class="rounded-2xl bg-cream-100/80 dark:bg-espresso-950/75 border border-cream-300 dark:border-espresso-800 p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2 text-xs">
+                <span class="font-extrabold">📊 Timeline កាត់ប្លង់</span>
+                <span id="timelineSummary" class="font-mono text-[11px] opacity-80">សរុប 0.0s • 0 cuts</span>
+              </div>
+              <div id="timelineBar" class="w-full h-7 rounded-xl bg-cream-200 dark:bg-espresso-900 p-1 flex gap-1 overflow-x-auto"></div>
+              <div id="timelineTable" class="max-h-44 overflow-y-auto divide-y divide-cream-300/60 dark:divide-espresso-800 rounded-xl bg-white/70 dark:bg-espresso-900/70 text-[11px]"></div>
+            </div>
+
+            <!-- FFmpeg Command -->
+            <div class="rounded-2xl bg-espresso-900 text-cream-100 border border-espresso-800 p-3.5 space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold">💻 FFmpeg Command (1080×1920 • `-14 LUFS`)</span>
+                <button id="btnCopyFfmpeg" type="button" class="px-2.5 py-1 rounded-lg bg-terracotta-500 hover:bg-terracotta-600 text-white text-[10px] font-bold">Copy</button>
+              </div>
+              <pre id="ffmpegCommandText" class="text-[10px] font-mono leading-relaxed whitespace-pre-wrap break-all max-h-40 overflow-y-auto opacity-95"></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PUBLISH & EXPORT -->
+      <div id="tab-export" class="tab-panel hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Checklist -->
+          <div class="rounded-2xl bg-cream-50/95 dark:bg-espresso-900/95 border border-cream-300 dark:border-espresso-800 p-4 shadow-sm space-y-3">
+            <h2 class="text-sm font-extrabold">✅ បញ្ជីត្រួតពិនិត្យមុនបង្ហោះ (QC)</h2>
+            <div id="checklistContainer" class="space-y-2 text-xs"></div>
+          </div>
+
+          <!-- Publish Pack -->
+          <div class="rounded-2xl bg-cream-50/95 dark:bg-espresso-900/95 border border-cream-300 dark:border-espresso-800 p-4 shadow-sm space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-extrabold">📣 Caption &amp; Hashtags (KH + EN)</h2>
+              <button id="btnCopyPublish" type="button" class="px-3 py-1.5 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-[11px] font-bold">Copy</button>
+            </div>
+            <pre id="publishPackText" class="rounded-xl bg-cream-100 dark:bg-espresso-950 border border-cream-300 dark:border-espresso-800 p-3 text-xs whitespace-pre-wrap font-sans leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <!-- Download Files Panel -->
+        <div class="rounded-2xl bg-cream-50/95 dark:bg-espresso-900/95 border border-cream-300 dark:border-espresso-800 p-4 shadow-sm space-y-3">
+          <div>
+            <h2 class="text-sm font-extrabold">💾 ទាញយកឯកសារគម្រោង (UTF-8 BOM — មិនខូចអក្សរខ្មែរ)</h2>
+            <p class="text-[11px] opacity-75">រក្សាទុកក្នុង `projects/asmr_shorts/&lt;slug&gt;/` នៅលើកុំព្យូទ័រ។</p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">
+            <button data-dl="prompts" type="button" class="dl-btn p-3 rounded-xl bg-white hover:bg-cream-200 dark:bg-espresso-800 dark:hover:bg-espresso-700 border border-cream-300 dark:border-espresso-700 text-xs font-bold transition min-h-[54px] flex flex-col items-center justify-center gap-1">
+              <span>📄</span>
+              <span class="font-mono text-[10px]">prompts.md</span>
+            </button>
+            <button data-dl="csv" type="button" class="dl-btn p-3 rounded-xl bg-white hover:bg-cream-200 dark:bg-espresso-800 dark:hover:bg-espresso-700 border border-cream-300 dark:border-espresso-700 text-xs font-bold transition min-h-[54px] flex flex-col items-center justify-center gap-1">
+              <span>📊</span>
+              <span class="font-mono text-[10px]">edit_timeline.csv</span>
+            </button>
+            <button data-dl="grid" type="button" class="dl-btn p-3 rounded-xl bg-white hover:bg-cream-200 dark:bg-espresso-800 dark:hover:bg-espresso-700 border border-cream-300 dark:border-espresso-700 text-xs font-bold transition min-h-[54px] flex flex-col items-center justify-center gap-1">
+              <span>🧩</span>
+              <span class="font-mono text-[10px]">grid_prompt.txt</span>
+            </button>
+            <button data-dl="publish" type="button" class="dl-btn p-3 rounded-xl bg-white hover:bg-cream-200 dark:bg-espresso-800 dark:hover:bg-espresso-700 border border-cream-300 dark:border-espresso-700 text-xs font-bold transition min-h-[54px] flex flex-col items-center justify-center gap-1">
+              <span>📣</span>
+              <span class="font-mono text-[10px]">publish_pack.txt</span>
+            </button>
+            <button data-dl="skill" type="button" class="dl-btn p-3 rounded-xl bg-terracotta-500/12 hover:bg-terracotta-500/20 border border-terracotta-500/40 text-terracotta-600 dark:text-terracotta-400 text-xs font-bold transition min-h-[54px] flex flex-col items-center justify-center gap-1">
+              <span>🤖</span>
+              <span class="font-mono text-[10px]">SKILL.md (ថ្មី)</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Edit Shot Modal -->
+  <div id="editModal" class="hidden fixed inset-0 z-[70] bg-black/60 backdrop-blur-sm flex items-center justify-center p-3">
+    <div class="w-full max-w-lg rounded-2xl bg-cream-50 dark:bg-espresso-900 border border-cream-300 dark:border-espresso-700 shadow-2xl p-4 sm:p-5 space-y-3 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-cream-300 dark:border-espresso-800">
+        <h3 id="modalTitle" class="text-sm font-extrabold">កែប្រែប្លង់ S01</h3>
+        <button id="btnCloseModal" type="button" class="p-1.5 rounded-lg hover:bg-cream-200 dark:hover:bg-espresso-800 text-sm font-bold">✕</button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label class="block text-[11px] font-semibold mb-1">សកម្មភាព (ភាសាខ្មែរ)</label>
+          <input id="modalActionKm" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs">
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold mb-1">Action Description (English — for Keyframe &amp; Flow Prompt)</label>
+          <textarea id="modalActionEn" rows="2" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs"></textarea>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">មុំកាមេរ៉ា</label>
+            <select id="modalCamera" class="w-full px-2 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs">
+              <option value="WIDE">WIDE</option>
+              <option value="MEDIUM">MEDIUM</option>
+              <option value="CLOSE-UP">CLOSE-UP</option>
+              <option value="MACRO">MACRO</option>
+              <option value="TOP-DOWN">TOP-DOWN</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">វិនាទីកាត់ (s)</label>
+            <input id="modalDuration" type="number" min="0.6" max="15" step="0.1" class="w-full px-2.5 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs font-mono">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold mb-1">រូប Wireframe</label>
+            <select id="modalIcon" class="w-full px-2 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs">
+              <option value="vista">ទេសភាព</option>
+              <option value="walk">ដើរ</option>
+              <option value="hands">ដៃត្រៀមគ្រឿង</option>
+              <option value="chop">កាំបិតហាន់</option>
+              <option value="whisk">វាយទឹកជ្រលក់</option>
+              <option value="fire">ភ្លើងធ្យូង</option>
+              <option value="pan">ខ្ទះឆា/អាំង</option>
+              <option value="pour">ចាក់ទឹក/តែ</option>
+              <option value="sauce">ដាក់ទឹកសុស</option>
+              <option value="rice">ដាក់បាយ/ចាន</option>
+              <option value="steam">ផ្សែងហុយ</option>
+              <option value="plate">រៀបលើចាន</option>
+              <option value="harvest">បេះស្លឹក</option>
+              <option value="sip">ក្រេបញញឹម</option>
+              <option value="rain">ភ្លៀង</option>
+              <option value="hero">Hero ចុងក្រោយ</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5">
+          <span class="text-[10px] font-semibold opacity-75">ជ្រើសលឿន:</span>
+          <button data-modal-dur="1.2" type="button" class="px-2 py-1 rounded-lg bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[10px] font-mono font-bold">1.2s</button>
+          <button data-modal-dur="2.0" type="button" class="px-2 py-1 rounded-lg bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[10px] font-mono font-bold">2.0s</button>
+          <button data-modal-dur="3.0" type="button" class="px-2 py-1 rounded-lg bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[10px] font-mono font-bold">3.0s</button>
+          <button data-modal-dur="4.0" type="button" class="px-2 py-1 rounded-lg bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[10px] font-mono font-bold">4.0s</button>
+          <button id="btnModalUseFullDur" type="button" class="px-2 py-1 rounded-lg bg-matcha-500/20 hover:bg-matcha-500/30 text-matcha-600 dark:text-emerald-300 text-[10px] font-bold">Full Clip</button>
+        </div>
+        <div>
+          <label class="block text-[11px] font-semibold mb-1">សំឡេង ASMR SFX (English cue)</label>
+          <input id="modalSfx" type="text" class="w-full px-3 py-2 rounded-xl bg-white dark:bg-espresso-950 border border-cream-300 dark:border-espresso-700 text-xs">
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between gap-2 pt-3 border-t border-cream-300 dark:border-espresso-800">
+        <button id="btnDeleteShot" type="button" class="px-3 py-2 rounded-xl bg-red-500/15 hover:bg-red-500/25 text-red-700 dark:text-red-300 text-xs font-bold min-h-[38px]">
+          🗑 លុបប្លង់នេះ
+        </button>
+        <div class="flex items-center gap-2">
+          <button id="btnCancelModal" type="button" class="px-3.5 py-2 rounded-xl bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-xs font-bold min-h-[38px]">
+            បោះបង់
+          </button>
+          <button id="btnSaveModal" type="button" class="px-4 py-2 rounded-xl bg-terracotta-500 hover:bg-terracotta-600 text-white text-xs font-extrabold shadow-sm min-h-[38px]">
+            💾 រក្សាទុក
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script>
+  (function () {
+    'use strict';
+
+    // =========================================================
+    // 1. PRESET DATA (6 Complete Cozy 2D Anime Templates)
+    // =========================================================
+    const CHECKLIST_LABELS = [
+      'បានបង្កើត Master 4×4 Grid ដើម្បីចាក់សោតួអង្គ និងពន្លឺរួចរាល់',
+      'គ្មានសំឡេងនិយាយ / គ្មាន Lip-sync / គ្មានអក្សរបាំងអេក្រង់',
+      'បានដាក់វីដេអូ Flow តាមលំដាប់ S01 → S16 ត្រឹមត្រូវ',
+      'Hook 2 វិនាទីដំបូងមានសំឡេង & រូបភាពទាក់ទាញភ្លាមៗ',
+      'សំឡេង ASMR Normalize ដល់ ~ -14 LUFS',
+      'Caption & Hashtags មានទាំងភាសាខ្មែរ និងអង់គ្លេស'
+    ];
+    function buildShotTemplates(mode, topicKm, propsText, topicEn) {
+      const p = (propsText || 'fresh ingredients').split(',')[0].trim();
+      const dishEn = (topicEn || 'featured dish').trim();
+      if (mode === 'healing') {
+        return [
+          { phase: 'establish', actionKm: `ទិដ្ឋភាពព្រឹកស្ងប់ស្ងាត់ (${topicKm})`, actionEn: `wide serene establishing vista of the countryside landscape wrapped in soft golden morning mist`, camera: 'WIDE', dur: 4.0, icon: 'vista', sfx: 'gentle mountain wind and distant morning birdsong' },
+          { phase: 'establish', actionKm: 'ដើរយឺតៗតាមផ្លូវធម្មជាតិពេលព្រឹក', actionEn: `quiet side-profile shot walking along a sunlit mossy path carrying a woven basket`, camera: 'MEDIUM', dur: 4.0, icon: 'walk', sfx: 'soft footsteps on dirt path and rustling grass' },
+          { phase: 'prep_raw', actionKm: 'ពន្លឺថ្ងៃចាំងកាត់ស្លឹកឈើ និងទឹកសន្សើម', actionEn: `close-up of golden sunlight glowing through dewy green leaves swaying softly`, camera: 'CLOSE-UP', dur: 4.0, icon: 'harvest', sfx: 'gentle breeze rustling foliage and soft water drip' },
+          { phase: 'prep_raw', actionKm: 'ដៃបេះ/ប្រមូលវត្ថុធាតុដើមដោយថ្នមៗ', actionEn: `delicate hands gently harvesting ${p} into a rustic bamboo basket`, camera: 'CLOSE-UP', dur: 4.0, icon: 'hands', sfx: 'crisp gentle leaf snap and soft basket rustle' },
+          { phase: 'prep_raw', actionKm: 'ដាក់កន្ត្រកលើតុឈើក្បែរបង្អួច', actionEn: `hands setting the woven basket down on a weathered wooden table beside an open sunlit window`, camera: 'MEDIUM', dur: 4.0, icon: 'plate', sfx: 'warm muted wooden thud and distant birds' },
+          { phase: 'prep_raw', actionKm: 'លាងសម្អាតគ្រឿងក្រោមទឹកថ្លាត្រជាក់', actionEn: `close-up hands rinsing fresh ${p} gently under shimmering cool clear water`, camera: 'CLOSE-UP', dur: 4.0, icon: 'pour', sfx: 'soft splashing water droplets and trickling stream' },
+          { phase: 'cook_fire', actionKm: 'ដាំទឹកក្តៅលើចង្ក្រានដីឥដ្ឋ', actionEn: `traditional clay kettle simmering over glowing charcoal embers in a quiet wooden kitchen`, camera: 'MEDIUM', dur: 4.0, icon: 'fire', sfx: 'soft kettle hum and gentle charcoal crackle' },
+          { phase: 'cook_fire', actionKm: 'ផ្សែងក្តៅហុយក្រោមពន្លឺបង្អួច Bokeh', actionEn: `macro shot of swirling white steam rising through warm golden sunbeams and floating dust motes`, camera: 'MACRO', dur: 4.0, icon: 'steam', sfx: 'gentle airy kettle hiss and quiet room tone' },
+          { phase: 'plate_finish', actionKm: 'រៀបចំកែវ/ចានលើថាសឈើ', actionEn: `calm hands arranging ceramic teacups and wooden tray neatly on the rustic table`, camera: 'TOP-DOWN', dur: 4.0, icon: 'rice', sfx: 'delicate ceramic clink on wooden tray' },
+          { phase: 'plate_finish', actionKm: 'ចាក់ទឹកក្ដៅផ្សែងអណ្ដែត', actionEn: `close-up pouring steaming golden amber liquid from a blue-and-white porcelain pot into a teacup`, camera: 'CLOSE-UP', dur: 4.0, icon: 'pour', sfx: 'smooth melodic hot water pouring into ceramic cup' },
+          { phase: 'plate_finish', actionKm: 'រង់ចាំមើលពណ៌ និងក្លិនប្រហើរ', actionEn: `macro view of glistening golden tea ripples reflecting soft morning window light`, camera: 'MACRO', dur: 4.0, icon: 'steam', sfx: 'soft liquid ripple and calm morning ambience' },
+          { phase: 'establish', actionKm: 'ខ្យល់បក់វាំងននបង្អួចផ្ទះឈើ', actionEn: `open wooden window with sheer linen curtain swaying gently toward blooming garden hills`, camera: 'WIDE', dur: 4.0, icon: 'rain', sfx: 'light breeze fluttering linen curtain and chimes' },
+          { phase: 'plate_finish', actionKm: 'លើកកែវក្ដៅដោយដៃទាំងពីរ', actionEn: `both hands cradling the warm steaming ceramic teacup carefully near the sunny balcony rail`, camera: 'CLOSE-UP', dur: 4.0, icon: 'hands', sfx: 'subtle sleeve rustle and soft ceramic touch' },
+          { phase: 'plate_finish', actionKm: 'បិទភ្នែកស្រូបក្លិនក្រអូបស្ងប់ចិត្ត', actionEn: `peaceful side-profile closing eyes softly while enjoying the warm rising aroma`, camera: 'MEDIUM', dur: 4.0, icon: 'sip', sfx: 'gentle calming inhale and soft wind' },
+          { phase: 'plate_finish', actionKm: 'ក្រេបរសជាតិ និងញញឹមស្រាល', actionEn: `serene warm smile taking a quiet slow sip by the sunlit wooden veranda overlooking misty hills`, camera: 'MEDIUM', dur: 4.0, icon: 'sip', sfx: 'quiet cozy sip followed by a contented sigh' },
+          { phase: 'plate_finish', actionKm: 'ទិដ្ឋភាពបញ្ចប់ដ៏កក់ក្ដៅ (Hero)', actionEn: `hero still-life composition of steaming teacup, ceramic pot, and snacks on wooden veranda with misty mountains`, camera: 'WIDE', dur: 4.0, icon: 'hero', sfx: 'peaceful fading breeze and distant birdsong' }
+        ];
+      }
+
+      // Mode A: Fast Food / Craft ASMR (16 distinct phase-tagged shots)
+      return [
+        { phase: 'prep_raw', actionKm: `ត្រៀមគ្រឿងផ្សំលើតុឈើ (${topicKm})`, actionEn: `medium overhead shot laying out ONLY raw fresh unwashed ingredients (${propsText}) neatly on a worn rustic wooden table`, camera: 'MEDIUM', dur: 4.0, icon: 'hands', sfx: 'soft wooden table thuds and basket rustle' },
+        { phase: 'prep_raw', actionKm: 'ហាន់គ្រឿងក្រអូបញាប់ៗ (Hook)', actionEn: `close-up hands using a sharp chef knife rapidly slicing raw ${p} cleanly on a weathered wooden cutting board`, camera: 'CLOSE-UP', dur: 4.0, icon: 'chop', sfx: 'crisp fast rhythmic knife chopping on wooden board' },
+        { phase: 'prep_raw', actionKm: 'ហាន់បន្លែ/គ្រឿងបន្ទាប់', actionEn: `sharp blade gliding smoothly through crisp raw colorful vegetables (cucumber, carrot, daikon) on a wooden board`, camera: 'MACRO', dur: 4.0, icon: 'chop', sfx: 'clean crunchy vegetable slicing and knife tap' },
+        { phase: 'prep_raw', actionKm: 'លាងសម្អាតបន្លែស្រស់ក្នុងចានកញ្ចក់', actionEn: `hands gently rinsing crisp green leafy herbs and fresh vegetables ONLY inside a clear glass bowl under cool sparkling water`, camera: 'CLOSE-UP', dur: 4.0, icon: 'pour', sfx: 'fresh splashing water droplets and crisp leaf rustle' },
+        { phase: 'prep_raw', actionKm: 'លាយគ្រឿង & វាយទឹកជ្រលក់', actionEn: `hands whisking glossy amber marinade sauce and minced aromatics inside a blue-patterned ceramic bowl`, camera: 'CLOSE-UP', dur: 4.0, icon: 'whisk', sfx: 'clinking whisk swirling smoothly inside ceramic bowl' },
+        { phase: 'prep_raw', actionKm: 'ប្រឡាក់/រោយគ្រឿងផ្សំថ្នមៗ', actionEn: `fingers sprinkling fine salt, pepper, and dry seasoning specks onto raw marinated protein resting on a wooden prep tray`, camera: 'CLOSE-UP', dur: 4.0, icon: 'hands', sfx: 'delicate grainy spice sprinkle and subtle rustle' },
+        { phase: 'prep_raw', actionKm: 'ដាក់រៀបសាច់/គ្រឿងត្រៀមចម្អិន', actionEn: `hands carefully shaping or threading raw glistening marinated meat pieces onto bamboo skewers on a clean ceramic prep plate`, camera: 'CLOSE-UP', dur: 4.0, icon: 'plate', sfx: 'soft tactile meat prep and gentle ceramic click' },
+        { phase: 'cook_fire', actionKm: 'ចាប់ផ្ដើមបង្កាត់ភ្លើងធ្យូងក្រហម', actionEn: `metal tongs placing glowing red charcoal embers inside a traditional clay stove with rising heat shimmer`, camera: 'CLOSE-UP', dur: 4.0, icon: 'fire', sfx: 'vivid crackling charcoal fire sparks and ember clink' },
+        { phase: 'cook_fire', actionKm: 'ដាក់សាច់/អាហារអាំងឬឆាភ្លាមៗ', actionEn: `macro shot lowering seasoned food onto a sizzling hot grill grate over glowing charcoal with instant aromatic smoke burst`, camera: 'MACRO', dur: 4.0, icon: 'pan', sfx: 'loud mouthwatering sizzle burst hitting hot metal' },
+        { phase: 'cook_fire', actionKm: 'ប្រែសាច់ឡើងពណ៌មាសក្រៀម', actionEn: `metal tongs flipping golden-brown caramelized sizzling food on the grill grate with glistening oil bubbles`, camera: 'CLOSE-UP', dur: 4.0, icon: 'pan', sfx: 'crisp sizzling crust and gentle metal flip sound' },
+        { phase: 'cook_fire', actionKm: 'លាបប្រេង/ទឹកឃ្មុំរលោងៗ', actionEn: `cooking brush gliding golden glaze slowly over sizzling seared surface as white smoke curls upward`, camera: 'MACRO', dur: 4.0, icon: 'sauce', sfx: 'soft wet brush swipe and sparkling hot sizzle' },
+        { phase: 'cook_fire', actionKm: 'ផ្សែងឈ្ងុយហុយក្រោមពន្លឺបង្អួច', actionEn: `close-up fragrant white charcoal smoke drifting upward over sizzling caramelized meat through warm golden sunbeams`, camera: 'MACRO', dur: 4.0, icon: 'steam', sfx: 'gentle roaring charcoal crackle and soft sizzle' },
+        { phase: 'plate_finish', actionKm: 'ត្រៀមចានបាយ/នំក្ដៅៗ', actionEn: `two hands inverting a shiny metal bowl to reveal a neat steaming dome of fluffy white jasmine rice on a clean ceramic plate`, camera: 'CLOSE-UP', dur: 4.0, icon: 'rice', sfx: 'soft ceramic clink and warm gentle scoop tap' },
+        { phase: 'plate_finish', actionKm: 'រៀបអាហារក្ដៅៗដាក់លើចាន', actionEn: `tongs arranging glossy crispy sliced cooked meat neatly beside steaming rice and fresh cucumber garnish on the plate`, camera: 'CLOSE-UP', dur: 4.0, icon: 'plate', sfx: 'crisp crunchy slice placement and subtle tongs click' },
+        { phase: 'plate_finish', actionKm: 'ស្រោចទឹកជ្រលក់/ប្រេងស្លឹកខ្ទឹម', actionEn: `spoon slowly drizzling glistening savory scallion oil and chopped green onions over the hot plated dish`, camera: 'MACRO', dur: 4.0, icon: 'sauce', sfx: 'silky thick drizzle splash and soft spoon rim tap' },
+        { phase: 'plate_finish', actionKm: `មុខម្ហូបសម្រេចរួចរាល់ (Hero Dish)`, actionEn: `stunning warm sunlit hero beauty shot of the finished ${dishEn} steaming gently on rustic wooden table with soft golden bokeh`, camera: 'MEDIUM', dur: 4.0, icon: 'hero', sfx: 'soft settling steam sizzle and warm quiet ambience' }
+      ];
+    }
+
+    const PRESETS = [
+      {
+        id: 'bai_sach_chrouk',
+        emoji: '🍛',
+        shortLabel: 'បាយសាច់ជ្រូក',
+        titleKm: 'បាយសាច់ជ្រូកពេលព្រឹក',
+        titleEn: 'Khmer Pork Over Rice Morning',
+        mode: 'asmr',
+        ratio: '9:16',
+        shotCount: 16,
+        lighting: 'warm sunlit golden-hour morning rays streaming through an open kitchen window with soft bokeh',
+        character: 'young Cambodian home cook wearing cream rolled-sleeve cotton shirt and dark brown linen apron, hands-focused framing',
+        setting: 'rustic sunlit wooden countryside kitchen with clay charcoal stove and weathered teak chopping table',
+        props: 'sliced garlic cloves, marinated pork slices, bamboo skewers, clay stove, glowing charcoal, fluffy jasmine rice, cucumber slices, pickled carrot and daikon, scallion oil, fish sauce bowl',
+        style: 'warm hand-painted 2D anime film aesthetic, cozy Ghibli-inspired culinary art, rich oil and water droplet highlights, delicate linework, painterly wood and smoke textures'
+      },
+      {
+        id: 'misty_tea',
+        emoji: '🍵',
+        shortLabel: 'បេះតែភ្នំអ័ព្ទ',
+        titleKm: 'បេះតែ & ឆុងតែព្រឹកភ្នំអ័ព្ទ',
+        titleEn: 'Misty Mountain Tea Morning',
+        mode: 'healing',
+        ratio: '9:16',
+        shotCount: 16,
+        lighting: 'soft dreamy sunrise golden mist drifting across terraced green mountains and glowing lanterns',
+        character: 'gentle young woman in wide-brim woven straw hat, knitted cream shawl, dark pinafore apron',
+        setting: 'traditional wooden hillside tea house overlooking misty green mountain tea plantations and cherry blossoms',
+        props: 'fresh tender tea leaves, woven bamboo basket, blue-and-white porcelain teapot, matching ceramic teacup, tiny pastries on wooden tray',
+        style: 'serene hand-painted 2D anime film aesthetic, cozy Ghibli-inspired nature art, soft atmospheric mist, gentle floating dust motes, rich painterly foliage'
+      },
+      {
+        id: 'burger_grid',
+        emoji: '🍔',
+        shortLabel: 'បឺហ្គឺ 16 ប្លង់',
+        titleKm: 'បឺហ្គឺសាច់គោឈីសរលាយ',
+        titleEn: 'Cozy Cheeseburger Cooking Grid',
+        mode: 'asmr',
+        ratio: '9:16',
+        shotCount: 16,
+        lighting: 'golden afternoon window light with lush green garden bokeh and sizzling warm highlights',
+        character: 'cheerful young cook with brown tied-back hair, rolled-sleeve cream shirt and linen apron',
+        setting: 'cozy sunlit wooden home kitchen with cast-iron skillet and rustic butcher-block countertop',
+        props: 'ground beef, ripe red tomato slices, purple onion rings, crisp green lettuce, toasted sesame buns, melted cheddar cheese, pickles, special creamy sauce, golden fries',
+        style: 'vibrant hand-painted 2D anime film aesthetic, ultra-detailed cozy Ghibli-style food illustration, glossy textures, crisp dark outlines, warm sunlit atmosphere'
+      },
+      {
+        id: 'num_banh_chok',
+        emoji: '🍜',
+        shortLabel: 'នំបញ្ចុកខ្មែរ',
+        titleKm: 'នំបញ្ចុកសម្លខ្មែរព្រឹកព្រលឹម',
+        titleEn: 'Num Banh Chok Khmer Noodles',
+        mode: 'asmr',
+        ratio: '9:16',
+        shotCount: 16,
+        lighting: 'bright gentle morning sunlight filtering through banana leaves onto a wooden porch table',
+        character: 'warm Cambodian cook wearing soft linen apron with rolled-up sleeves, graceful hands-only close-ups',
+        setting: 'traditional Khmer wooden veranda garden kitchen with ceramic mortar and clay cooking pot',
+        props: 'fresh rice noodles, lemongrass, turmeric, fingerroot, green fish broth, banana blossom, crisp long beans, cucumber, mint herbs, ceramic bowl',
+        style: 'warm hand-painted 2D anime film aesthetic, cozy Ghibli-inspired Southeast Asian culinary illustration, shimmering broth droplets, painterly steam'
+      },
+      {
+        id: 'rainy_coffee',
+        emoji: '☕',
+        shortLabel: 'កាហ្វេពេលភ្លៀង',
+        titleKm: 'កាហ្វេទឹកដោះគោពេលភ្លៀង',
+        titleEn: 'Rainy Day Condensed Milk Coffee',
+        mode: 'healing',
+        ratio: '9:16',
+        shotCount: 16,
+        lighting: 'cozy cool rainy afternoon blue tones contrasted by warm glowing amber pendant lamp inside',
+        character: 'calm young person in cozy knitted beige sweater sitting by a rain-streaked wooden window',
+        setting: 'quiet rustic wooden cafe veranda overlooking lush wet green banana leaves glistening in gentle rain',
+        props: 'aluminum coffee dripper, dark roasted grounds, thick sweetened condensed milk, glass mug, sparkling ice cubes, raindrops on glass',
+        style: 'peaceful hand-painted 2D anime film aesthetic, nostalgic Ghibli rainy mood, glistening condensation droplets, warm interior glow'
+      },
+      {
+        id: 'grilled_fish',
+        emoji: '🐟',
+        shortLabel: 'ត្រីអាំងអំបិលម្ទេស',
+        titleKm: 'ត្រីអាំងអំបិលម្ទេសស្រុកស្រែ',
+        titleEn: 'Countryside Grilled Fish ASMR',
+        mode: 'asmr',
+        ratio: '9:16',
+        shotCount: 16,
+        lighting: 'warm golden late-afternoon sunset rays cutting through fragrant charcoal barbecue smoke',
+        character: 'rural Cambodian cook in rolled-sleeve shirt and woven apron, hands-focused close-up framing',
+        setting: 'open-air countryside backyard kitchen under bamboo shade with glowing clay charcoal grill',
+        props: 'fresh whole fish stuffed with lemongrass, coarse sea salt crust, crushed red chili, lime wedges, green mango salad, dipping fish sauce, steaming herbs',
+        style: 'rich hand-painted 2D anime film aesthetic, cozy Ghibli-style outdoor cooking art, glowing charcoal embers, crisp crackling skin texture'
+      }
+    ];
+
+    // Ready-made Khmer dropdown options for quick picking & randomizing
+    const LIGHTING_OPTIONS = [
+      { label: '🌅 ព្រឹកពន្លឺមាសកក់ក្ដៅ (Golden Morning)', value: 'warm sunlit golden-hour morning rays streaming through an open kitchen window with soft bokeh' },
+      { label: '🌫 ព្រឹកអ័ព្ទលើភ្នំត្រជាក់ (Misty Sunrise)', value: 'soft dreamy sunrise golden mist drifting across terraced green mountains and glowing lanterns' },
+      { label: '🌇 ល្ងាចពន្លឺថ្ងៃលិចមាស (Sunset Glow)', value: 'warm golden late-afternoon sunset rays cutting through fragrant curling cooking smoke' },
+      { label: '🌧 ថ្ងៃភ្លៀង + ចង្កៀងលឿង (Rainy Cozy)', value: 'cozy cool rainy afternoon blue tones contrasted by warm glowing amber pendant lamp inside' },
+      { label: '🍃 ពន្លឺព្រៃ/ស្លឹកចេកស្រទន់ (Leaf-Filtered)', value: 'bright gentle morning sunlight filtering through green banana leaves with dappled soft shadows' },
+      { label: '🔥 យប់កក់ក្ដៅក្បែរភ្លើងធ្យូង (Warm Firelight)', value: 'cozy warm evening amber glow radiating from glowing charcoal embers against soft indigo shadows' },
+      { label: '☀️ រសៀលភ្លឺច្បាស់ Bokeh បៃតង (Bright Afternoon)', value: 'golden afternoon window light with lush green garden bokeh and sparkling crisp highlights' }
+    ];
+
+    const CHARACTER_OPTIONS = [
+      { label: '👩 ស្រីខ្មែរ អាវក្រែម & អៀមត្នោត', value: 'young Cambodian home cook wearing cream rolled-sleeve cotton shirt and dark brown linen apron, hands-focused framing' },
+      { label: '👒 នារីមួកស្លឹក & អាវចាក់ក្រែម', value: 'gentle young woman in wide-brim woven straw hat, knitted cream shawl, and dark pinafore apron' },
+      { label: '👨‍🍳 ចុងភៅប្រុស ដៃអាវមូរ & អៀមខ្មៅ', value: 'calm young male cook wearing olive rolled-sleeve linen shirt and charcoal canvas apron, hands-focused framing' },
+      { label: '👧 នារីចងសក់ អាវលីនេនស', value: 'cheerful young cook with brown tied-back hair, rolled-sleeve cream linen shirt and warm beige apron' },
+      { label: '👵 លោកយាយជនបទ អាវប៉ាក់/ក្រមា', value: 'kind elderly Cambodian grandmother in traditional soft cotton blouse with rolled sleeves and subtle krama cloth, gentle hands-focused framing' },
+      { label: '✋ ផ្ដោតតែដៃ & ដៃអាវមូរ (Hands-Only)', value: 'graceful hands and forearms only wearing rolled-sleeve cream cotton shirt, no face visible' }
+    ];
+
+    const SETTING_OPTIONS = [
+      { label: '🏡 ផ្ទះបាយឈើជនបទ + ចង្ក្រានដីឥដ្ឋ', value: 'rustic sunlit wooden countryside kitchen with clay charcoal stove and weathered teak chopping table' },
+      { label: '⛰ ផ្ទះតែលើភ្នំអ័ព្ទ + ដើមផ្កា', value: 'traditional wooden hillside tea house overlooking misty green mountain tea plantations and cherry blossoms' },
+      { label: '🌿 យ៉ផ្ទះឈើខ្មែរ + សួនស្លឹកចេក', value: 'traditional Khmer wooden veranda garden kitchen with ceramic mortar and clay cooking pot surrounded by lush banana leaves' },
+      { label: '🪵 ផ្ទះបាយផ្ទះស្អាត + ខ្ទះដែក', value: 'cozy sunlit wooden home kitchen with cast-iron skillet and rustic butcher-block countertop' },
+      { label: '☕ ហាងកាហ្វេឈើក្បែរបង្អួចភ្លៀង', value: 'quiet rustic wooden cafe veranda overlooking lush wet green leaves glistening in gentle rain' },
+      { label: '🌳 ក្រោយផ្ទះស្រុកស្រែ + ម្លប់ឫស្សី', value: 'open-air countryside backyard kitchen under bamboo shade with glowing clay charcoal grill' }
+    ];
+
+    const STYLE_OPTIONS = [
+      { label: '🎨 2D Ghibli / Cozy Anime (Classic)', value: 'warm hand-painted 2D anime film aesthetic, cozy Ghibli-inspired culinary art, rich oil and water droplet highlights, delicate linework, painterly wood and smoke textures' },
+      { label: '✨ Ghibli ម្ហូបលម្អិតខ្លាំង (Glossy Food)', value: 'vibrant hand-painted 2D anime film aesthetic, ultra-detailed cozy Ghibli-style food illustration, glossy sizzling highlights, crisp dark ink outlines, rich warm atmosphere' },
+      { label: '🖌 គំនូរពណ៌ទឹកស្រទន់ (Watercolor Anime)', value: 'soft dreamy hand-painted watercolor 2D anime aesthetic, delicate ink contours, gentle translucent color washes, airy nostalgic studio film mood' },
+      { label: '📼 Anime 90s រំលឹកអតីតកាល (Retro Film)', value: 'nostalgic 1990s hand-drawn cel-shaded anime film aesthetic, warm subtle grain, golden soft halation glow, cozy vintage culinary textures' },
+      { label: '🌙 2D Anime ភ្លៀង & ភ្លើងរាត្រី (Moody Cozy)', value: 'peaceful hand-painted 2D anime film aesthetic, nostalgic rainy evening mood, glistening condensation droplets, glowing amber interior bounce light' }
+    ];
+
+    // Extra viral Khmer & Cozy topics for the Random Story generator (6 presets + 8 extras = 14 total)
+    const EXTRA_RANDOM_TOPICS = [
+      {
+        titleKm: 'អាម៉ុកត្រីស្រុកស្រែ',
+        titleEn: 'Khmer Fish Amok Steamed Banana Leaf',
+        mode: 'asmr',
+        props: 'fresh white fish fillets, yellow kroeung paste, coconut cream, kaffir lime leaves, red chili slivers, folded banana leaf cup, bamboo steamer, jasmine rice'
+      },
+      {
+        titleKm: 'គុយទាវឆ្នាំងដីក្ដៅៗ',
+        titleEn: 'Cambodian Clay Pot Noodle Soup',
+        mode: 'asmr',
+        props: 'soft rice noodles, simmering clear pork bone broth, clay pot, sliced beef, bean sprouts, crispy fried garlic, green scallions, lime wedge, red chili'
+      },
+      {
+        titleKm: 'ចេកខ្ទិះដូងក្ដៅៗ',
+        titleEn: 'Warm Banana in Coconut Milk',
+        mode: 'healing',
+        props: 'ripe small bananas, thick fresh coconut milk, translucent tapioca pearls, palm sugar, toasted sesame seeds, pandan leaf, clay pot, ceramic dessert bowl'
+      },
+      {
+        titleKm: 'បាយឆាពងទាសាច់ក្រក',
+        titleEn: 'Cozy Street Wok Fried Rice',
+        mode: 'asmr',
+        props: 'day-old jasmine rice, golden eggs, sliced sweet Chinese sausage, wok over open fire, chopped scallions, crushed garlic, soy sauce, lime, cucumber slices'
+      },
+      {
+        titleKm: 'ឆាក្តៅសាច់មាន់ស្លឹកម្រះព្រៅ',
+        titleEn: 'Spicy Basil Chicken Stir Fry',
+        mode: 'asmr',
+        props: 'diced chicken, crushed red chilies and garlic, fragrant holy basil leaves, seasoned iron wok, oyster sauce, crispy fried egg, steaming white rice'
+      },
+      {
+        titleKm: 'តែក្រូចឆ្មាទឹកឃ្មុំពេលព្រឹក',
+        titleEn: 'Honey Lemon Morning Tea',
+        mode: 'healing',
+        props: 'fresh yellow lemon slices, golden raw honey jar, glass teapot, amber loose-leaf tea, steaming clear mug, wooden spoon, fresh mint sprig'
+      },
+      {
+        titleKm: 'ពោតអាំងទឹកដោះគោពេលល្ងាច',
+        titleEn: 'Charcoal Grilled Corn With Butter',
+        mode: 'asmr',
+        props: 'fresh golden sweet corn cobs, clay charcoal grill, melted butter brush, chopped spring onions, condensed milk drizzle, glowing embers'
+      },
+      {
+        titleKm: 'នំគ្រក់ខ្ទិះដូងក្ដៅៗ',
+        titleEn: 'Crispy Khmer Coconut Rice Cakes',
+        mode: 'asmr',
+        props: 'creamy rice batter, thick coconut cream, chopped green scallions, cast-iron molded pan, bamboo pick, crispy golden crust, sweet fish sauce dip'
+      }
+    ];
+
+    // =========================================================
+    // 2. APPLICATION STATE (In-Memory Safe)
+    // =========================================================
+    const state = {
+      activeTab: 'grid',
+      shotFilter: 'all',
+      titleKm: PRESETS[0].titleKm,
+      titleEn: PRESETS[0].titleEn,
+      mode: PRESETS[0].mode,
+      ratio: PRESETS[0].ratio,
+      lighting: PRESETS[0].lighting,
+      character: PRESETS[0].character,
+      setting: PRESETS[0].setting,
+      props: PRESETS[0].props,
+      style: PRESETS[0].style,
+      axisLock: 'cook_left',       // 'cook_left' | 'cook_right' | 'front_hands'
+      tightFramingLock: true,      // Keep CLOSE-UP/MACRO truly zoomed in (no full room/stove/torso forced in)
+      phaseLock: true,             // Isolate raw prep vs cooking vs plating to prevent prop leakage
+      shotCount: PRESETS[0].shotCount,
+      shots: buildShotTemplates(PRESETS[0].mode, PRESETS[0].titleKm, PRESETS[0].props, PRESETS[0].titleEn),
+      checklist: [false, true, false, false, false, true],
+
+      // Media uploads
+      masterGridImageDataUrl: null,
+      slicedPanels: [],
+      sliceTrimPct: 1.5,
+      customShotImages: {},
+      customShotVideos: {}, // idx -> { url, name, duration, trimStart }
+      customAudioUrl: null,
+      customAudioName: '',
+      customAudioVol: 0.85,
+
+      // Preview & Stitcher flags
+      playing: false,
+      currentPlayIdx: 0,
+      playTimer: null,
+      skipMissingVideos: true,
+      useFullClipDuration: true,
+      useVideoAudio: true,
+      hidePreviewText: false,
+      isRenderingVideo: false,
+      cancelRenderRequested: false,
+      editingIdx: -1,
+      audioCtx: null,
+      exportRig: null
+    };
+
+    // =========================================================
+    // 3. UTILITY HELPERS (Safe Copying, Encoding, Formatting)
+    // =========================================================
+    function escapeHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function slugify(str) {
+      const s = String(str || 'khmer_asmr_short')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+      return s || 'khmer_asmr_short';
+    }
+
+    function csvCell(val) {
+      return '"' + String(val == null ? '' : val).replace(/"/g, '""') + '"';
+    }
+
+    function showToast(message, icon) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto flex items-center gap-2 px-3.5 py-2.5 rounded-xl bg-espresso-900 text-cream-50 dark:bg-cream-50 dark:text-espresso-900 text-xs font-bold shadow-xl border border-espresso-700/60 dark:border-cream-300 transition-all duration-200';
+      el.innerHTML = '<span>' + escapeHtml(icon || '✅') + '</span><span>' + escapeHtml(message) + '</span>';
+      box.appendChild(el);
+      setTimeout(function () {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(-6px)';
+        setTimeout(function () {
+          if (el.parentNode) el.parentNode.removeChild(el);
+        }, 220);
+      }, 2800);
+    }
+
+    function copyText(text, label) {
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        ta.style.top = '0';
+        document.body.appendChild(ta);
+        ta.focus();
+        ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        if (ok) {
+          showToast('បានចម្លង ' + (label || 'អត្ថបទ') + '!', '📋');
+        } else {
+          showToast('សូមចុច Ctrl+C ដោយដៃ', '⚠️');
+        }
+      } catch (err) {
+        showToast('មិនអាចចម្លងបានទេ', '⚠️');
+      }
+    }
+
+    function downloadTextFile(filename, content) {
+      try {
+        // Add UTF-8 BOM so Windows Notepad & Excel open Khmer cleanly
+        const blob = new Blob(['\uFEFF' + content], { type: 'text/plain;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast('ទាញយក ' + filename + ' រួចរាល់!', '💾');
+      } catch (err) {
+        showToast('មិនអាចទាញយកឯកសារបានទេ', '⚠️');
+      }
+    }
+
+    // =========================================================
+    // 4. CRAFTED SVG WIREFRAME PLACEHOLDERS (Fallback only)
+    // =========================================================
+    function getSceneSvg(icon, lightingText) {
+      const isRain = /rain|blue|afternoon/i.test(lightingText || '');
+      const skyTop = isRain ? '#4C647B' : '#F6C67D';
+      const skyBot = isRain ? '#273848' : '#7B4C2E';
+      const sunCol = isRain ? '#B8D0E4' : '#FFF1C2';
+      let inner = '';
+      switch (icon) {
+        case 'vista':
+          inner = `<circle cx="115" cy="36" r="16" fill="${sunCol}" opacity="0.9"/>
+            <path d="M0,76 Q45,56 90,74 T160,64 L160,112 L0,112 Z" fill="#5A7643"/>
+            <path d="M0,88 Q60,72 160,84 L160,112 L0,112 Z" fill="#3F5B32"/>
+            <rect x="66" y="68" width="28" height="16" rx="2" fill="#463225"/>
+            <polygon points="60,69 80,55 100,69" fill="#2A1F18"/>
+            <rect x="76" y="74" width="8" height="7" rx="1" fill="#FDE39C"/>`;
+          break;
+        case 'walk':
+          inner = `<circle cx="122" cy="34" r="14" fill="${sunCol}" opacity="0.85"/>
+            <path d="M0,82 Q80,68 160,82 L160,112 L0,112 Z" fill="#54743F"/>
+            <circle cx="76" cy="46" r="9" fill="#F8D9B8"/>
+            <path d="M62,43 Q76,30 90,43 Z" fill="#D5A664"/>
+            <rect x="67" y="55" width="18" height="24" rx="6" fill="#EBDAC2"/>
+            <path d="M84,64 L98,64 L95,78 L86,78 Z" fill="#B57B40"/>`;
+          break;
+        case 'chop':
+          inner = `<rect x="16" y="74" width="128" height="24" rx="5" fill="#9E6A3E"/>
+            <circle cx="52" cy="70" r="6" fill="#DC523C"/>
+            <circle cx="67" cy="70" r="6" fill="#70A34D"/>
+            <circle cx="82" cy="70" r="6" fill="#F5DFB0"/>
+            <g transform="rotate(-14 95 54)">
+              <rect x="52" y="45" width="60" height="15" rx="2" fill="#DDE4EC" stroke="#64748B" stroke-width="1.5"/>
+              <rect x="112" y="47" width="22" height="9" rx="3" fill="#4E3122"/>
+            </g>`;
+          break;
+        case 'fire':
+          inner = `<path d="M36,68 L124,68 L112,102 L48,102 Z" fill="#B45A36"/>
+            <rect x="44" y="64" width="72" height="7" rx="3" fill="#42322A"/>
+            <path d="M62,64 Q72,30 82,64 Z" fill="#F97316"/>
+            <path d="M74,64 Q86,24 98,64 Z" fill="#FACC15"/>
+            <path d="M52,64 Q60,40 68,64 Z" fill="#EF4444"/>`;
+          break;
+        case 'pan':
+          inner = `<ellipse cx="80" cy="74" rx="48" ry="18" fill="#2D2926"/>
+            <rect x="122" y="68" width="32" height="8" rx="4" fill="#433831"/>
+            <ellipse cx="64" cy="72" rx="14" ry="8" fill="#9A4E27"/>
+            <ellipse cx="96" cy="72" rx="14" ry="8" fill="#B65B2D"/>
+            <path d="M62,56 Q56,42 64,28 M92,54 Q88,38 96,24" stroke="#FFF6E5" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.65"/>`;
+          break;
+        case 'whisk':
+          inner = `<path d="M40,60 Q80,104 120,60 Z" fill="#DCE6EF"/>
+            <ellipse cx="80" cy="60" rx="40" ry="10" fill="#D98A3A"/>
+            <line x1="80" y1="60" x2="108" y2="20" stroke="#CBD5E1" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="80" cy="58" rx="11" ry="6" fill="none" stroke="#E2E8F0" stroke-width="2"/>`;
+          break;
+        case 'pour':
+          inner = `<path d="M36,24 L68,24 L76,56 L42,60 Z" fill="#DCE8F2"/>
+            <path d="M74,40 Q94,40 94,76" stroke="#D99838" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <path d="M76,78 L112,78 L106,98 L82,98 Z" fill="#F8FAFC"/>
+            <path d="M90,70 Q86,58 94,48" stroke="#FFFBEB" stroke-width="2.5" fill="none" opacity="0.65"/>`;
+          break;
+        case 'rice':
+          inner = `<ellipse cx="80" cy="84" rx="52" ry="16" fill="#F6F1E7"/>
+            <path d="M52,82 Q80,36 108,82 Z" fill="#FFFFFF" stroke="#E6DEC9" stroke-width="2"/>
+            <circle cx="70" cy="70" r="2" fill="#E6DEC9"/>
+            <circle cx="88" cy="72" r="2" fill="#E6DEC9"/>`;
+          break;
+        case 'sauce':
+          inner = `<path d="M30,86 Q80,98 130,86 L124,96 Q80,106 36,96 Z" fill="#C47D3E"/>
+            <rect x="66" y="20" width="28" height="7" rx="3" fill="#CBD5E1"/>
+            <path d="M78,27 Q76,54 80,76" stroke="#85A34E" stroke-width="4" fill="none" stroke-linecap="round"/>
+            <circle cx="80" cy="80" r="5" fill="#A66B2B"/>`;
+          break;
+        case 'steam':
+          inner = `<path d="M44,72 L116,72 L106,100 L54,100 Z" fill="#8C5430"/>
+            <path d="M62,64 Q52,44 64,26 M80,62 Q74,40 84,18 M98,64 Q92,46 102,28" stroke="#FFF8EB" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.7"/>`;
+          break;
+        case 'harvest':
+          inner = `<path d="M80,104 Q78,64 96,24" stroke="#3F6212" stroke-width="4" fill="none"/>
+            <ellipse cx="64" cy="54" rx="22" ry="10" transform="rotate(-24 64 54)" fill="#65A30D"/>
+            <ellipse cx="98" cy="64" rx="22" ry="10" transform="rotate(20 98 64)" fill="#4D7C0F"/>
+            <circle cx="102" cy="40" r="4" fill="#E0F2FE" opacity="0.9"/>`;
+          break;
+        case 'sip':
+          inner = `<circle cx="80" cy="48" r="22" fill="#F7D7B7"/>
+            <path d="M58,42 Q80,22 102,42" fill="#3B2B20"/>
+            <path d="M68,48 Q72,44 76,48 M84,48 Q88,44 92,48" stroke="#3B2B20" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M72,58 Q80,65 88,58" stroke="#A34F37" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <rect x="66" y="72" width="28" height="22" rx="6" fill="#F8FAFC" stroke="#558B50" stroke-width="2"/>`;
+          break;
+        case 'rain':
+          inner = `<rect x="24" y="18" width="112" height="74" rx="6" fill="#334E68" stroke="#5C4030" stroke-width="6"/>
+            <path d="M44,30 L38,48 M68,26 L62,48 M96,34 L90,56 M116,28 L110,48 M54,58 L48,78 M84,60 L78,80" stroke="#BAE6FD" stroke-width="2" stroke-linecap="round" opacity="0.8"/>`;
+          break;
+        case 'plate':
+          inner = `<ellipse cx="80" cy="78" rx="52" ry="18" fill="#F6F1E7"/>
+            <path d="M54,74 Q80,48 106,74 Z" fill="#C97336"/>
+            <circle cx="96" cy="76" r="7" fill="#6BA047"/>
+            <circle cx="62" cy="76" r="6" fill="#E36B39"/>`;
+          break;
+        case 'hero':
+          inner = `<circle cx="118" cy="30" r="14" fill="${sunCol}" opacity="0.7"/>
+            <ellipse cx="80" cy="80" rx="54" ry="18" fill="#FAF5EA"/>
+            <path d="M50,76 Q80,40 110,76 Z" fill="#FFFFFF" stroke="#E5DAC3" stroke-width="1.5"/>
+            <ellipse cx="80" cy="60" rx="22" ry="10" fill="#B85328"/>
+            <path d="M70,42 Q64,28 72,16 M90,42 Q84,26 92,14" stroke="#FFFBEB" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.75"/>`;
+          break;
+        default: // hands
+          inner = `<rect x="24" y="76" width="112" height="22" rx="6" fill="#8C5935"/>
+            <circle cx="54" cy="72" r="9" fill="#E0553E"/>
+            <circle cx="78" cy="72" r="9" fill="#70A34D"/>
+            <circle cx="102" cy="72" r="9" fill="#EBA93E"/>
+            <path d="M40,40 Q52,62 60,64" stroke="#F6D1AE" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M120,40 Q108,62 100,64" stroke="#F6D1AE" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+          break;
+      }
+
+      const gradId = 'g_' + icon + '_' + (isRain ? 'r' : 's');
+      return `<svg viewBox="0 0 160 112" class="w-full h-full block" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="${gradId}" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${skyTop}"/>
+            <stop offset="100%" stop-color="${skyBot}"/>
+          </linearGradient>
+        </defs>
+        <rect width="160" height="112" fill="url(#${gradId})"/>
+        <rect x="0" y="84" width="160" height="28" fill="#462D1D" opacity="0.45"/>
+        ${inner}
+      </svg>`;
+    }
+
+    // =========================================================
+    // 5. PROMPT BUILDERS & FFMPEG / EXPORT GENERATORS
+    // =========================================================
+    function getAxisSpec(axisLock) {
+      if (axisLock === 'cook_right') {
+        return {
+          shortBadge: '🧭 តួស្តាំ ← បង្អួចឆ្វេង',
+          lightSide: 'streaming strictly from the LEFT side to RIGHT',
+          gridRule: 'STRICT 180-DEGREE SPATIAL LOCK across ALL 16 panels: Cook ALWAYS stands on the RIGHT side facing LEFT. Open wooden window and sunlit garden ALWAYS stay on the FAR LEFT edge. Charcoal stove (when shown) sits back-LEFT. NEVER mirror or flip left-to-right.',
+          wideRule: 'STRICT SCREEN DIRECTION LOCK: Place the cook strictly on the RIGHT edge facing LEFT. Place the open wooden window and sunlit trees strictly on the FAR LEFT background; stove (if active in this step) sits on the back-LEFT. NEVER mirror or flip the room.',
+          tightRule: 'STRICT SCREEN DIRECTION LOCK (CLOSE-UP/MACRO): Rolled-sleeve hands enter strictly from the RIGHT edge reaching LEFT. Warm window light falls strictly from the LEFT side. Keep camera tightly cropped on hands, utensil, and active food filling 70%+ of the vertical frame with creamy bokeh background — DO NOT zoom out to show room walls, full torso, window frame, or stove.',
+          flowGuard: 'Preserve exact left-to-right screen direction, hand entry from RIGHT edge, and LEFT-side daylight angle from the starting keyframe; NEVER mirror or flip horizontally.'
+        };
+      }
+      if (axisLock === 'front_hands') {
+        return {
+          shortBadge: '🧭 មុំពីមុខ / POV • ពន្លឺឆ្វេងលើ',
+          lightSide: 'streaming strictly from the TOP-LEFT corner diagonally across the table',
+          gridRule: 'STRICT POV / TOP-DOWN SPATIAL LOCK across ALL 16 panels: View straight from the front/above looking down at the table. Forearms enter symmetrically from the BOTTOM edge. Warm window daylight enters strictly from the TOP-LEFT corner. NEVER rotate or mirror camera axis.',
+          wideRule: 'STRICT CAMERA AXIS LOCK: Front/high-angle centered composition looking straight onto the wooden table. Hands enter strictly from the bottom edge. Warm sunlight falls strictly from the TOP-LEFT corner. NEVER flip lighting direction.',
+          tightRule: 'STRICT POV CLOSE-UP LOCK: Arms enter strictly from the BOTTOM edge toward center. Sunlight enters strictly from the TOP-LEFT corner. Fill 75%+ of the frame with hands, utensil, and active food only; softly blurred dark wooden surface behind — DO NOT zoom out to show window, kitchen walls, face, or torso.',
+          flowGuard: 'Keep locked front/top-down POV framing and TOP-LEFT daylight angle steady; NEVER flip or mirror horizontally.'
+        };
+      }
+      // Default: 'cook_left'
+      return {
+        shortBadge: '🧭 តួឆ្វេង → បង្អួចស្តាំ',
+        lightSide: 'streaming strictly from the RIGHT side to LEFT',
+        gridRule: 'STRICT 180-DEGREE SPATIAL LOCK across ALL 16 panels: Cook ALWAYS stands on the LEFT side facing RIGHT. Open wooden window and sunlit garden ALWAYS stay on the FAR RIGHT edge. Charcoal stove (when shown) sits back-RIGHT. NEVER mirror or flip left-to-right.',
+        wideRule: 'STRICT SCREEN DIRECTION LOCK: Place the cook strictly on the LEFT edge facing RIGHT. Place the open wooden window and sunlit trees strictly on the FAR RIGHT background; stove (if active in this step) sits on the back-RIGHT. NEVER mirror or flip the room.',
+        tightRule: 'STRICT SCREEN DIRECTION LOCK (CLOSE-UP/MACRO): Rolled-sleeve hands enter strictly from the LEFT edge reaching RIGHT. Warm window light falls strictly from the RIGHT side. Keep camera tightly cropped on hands, utensil, and active food filling 70%+ of the vertical frame with creamy bokeh background — DO NOT zoom out to show room walls, full torso, window frame, or stove.',
+        flowGuard: 'Preserve exact left-to-right screen direction, hand entry from LEFT edge, and RIGHT-side daylight angle from the starting keyframe; NEVER mirror or flip horizontally.'
+      };
+    }
+
+    function getTightHandsHint(charText) {
+      const m = String(charText || '').match(/(cream|white|beige|blue|dark|linen|rolled[- ]sleeve)[^,]*/i);
+      return m ? `hands with ${m[0].trim()} sleeves only (no face, no torso)` : 'hands and rolled-sleeve forearms only (no face, no torso)';
+    }
+
+    function inferShotPhase(s, idx) {
+      if (s && s.phase) return s.phase;
+      const ic = s ? s.icon : '';
+      if (ic === 'vista' || ic === 'walk' || ic === 'rain') return 'establish';
+      if (ic === 'fire' || ic === 'pan' || ic === 'steam') return 'cook_fire';
+      if (ic === 'rice' || ic === 'hero' || ic === 'sip') return 'plate_finish';
+      if (idx >= 12) return 'plate_finish';
+      if (idx >= 7) return 'cook_fire';
+      return 'prep_raw';
+    }
+
+    function getPhaseGuard(s, idx) {
+      if (!state.phaseLock) return '';
+      const phase = inferShotPhase(s, idx);
+      const act = String(s.actionEn || '').toLowerCase();
+      const extra = [];
+      if (phase === 'prep_raw') {
+        extra.push('Continuity (RAW PREP ONLY): Show ONLY the active raw ingredient and tool for this step. NO cooked rice bowls, NO grilled skewers, NO finished plated dish on the table.');
+        if (/(wash|rins)/.test(act) && /(herb|lettuce|vegetab|leaf|green)/.test(act)) {
+          extra.push('Bowl MUST contain clean green herbs/vegetables and clear water ONLY — NO meat, NO skewers, NO cooked items.');
+        }
+        if (/(sprinkl|season|salt|pepper)/.test(act)) {
+          extra.push('Seasoning raw ingredients on a prep tray ONLY — NOT onto a finished plate of rice.');
+        }
+      } else if (phase === 'cook_fire') {
+        extra.push('Continuity (COOKING ONLY): Focus on the active stove/pan and food cooking. NO finished plated rice dish sitting in view yet.');
+      } else if (phase === 'plate_finish') {
+        extra.push('Continuity (PLATING/FINISH): Show cleanly cooked/finished food and garnish only. NO raw unwashed meat or messy prep scraps.');
+      }
+      return extra.join(' ');
+    }
+
+    function buildMasterGridPrompt() {
+      const axis = getAxisSpec(state.axisLock);
+      const panelLines = [];
+      for (let i = 0; i < 16; i++) {
+        const s = state.shots[i];
+        const num = String(i + 1).padStart(2, '0');
+        const label = s ? s.actionEn : `continued cozy cooking step ${num}`;
+        panelLines.push(`Panel ${num}: ${label}`);
+      }
+      return [
+        `Create a single clean 4x4 Master Storyboard Grid image (16 equal rectangular panels separated by crisp thin white borders) for "${state.titleEn}".`,
+        `Number each panel ONLY on this reference sheet at the top-left corner from 01 to 16 with tiny bold dark-ink titles.`,
+        axis.gridRule,
+        `TIMELINE PROGRESSION: Rows 1-2 = raw prep only (no cooked dishes yet, no meat in veggie wash bowl); Row 3 = active cooking/fire/smoke only; Row 4 = plating and final hero dish only.`,
+        `STRICT VISUAL LOCK across all 16 panels:`,
+        `- Art Style: ${state.style}`,
+        `- Lighting & Mood: ${state.lighting} (${axis.lightSide})`,
+        `- Character / Hands: ${state.character}`,
+        `- Environment: ${state.setting}`,
+        `- Recurring Ingredients & Props: ${state.props}`,
+        `Sequential Panel Guide:`,
+        panelLines.join('\n'),
+        `Ultra-crisp cel-shaded anime food detail, consistent wood grain, utensils, colors, and warm nostalgic lighting across all 16 boxes. No watermarks.`
+      ].join('\n');
+    }
+
+    function buildKeyframePrompt(s, idx) {
+      const ratioWord = state.ratio === '16:9' ? 'Horizontal 16:9' : (state.ratio === '1:1' ? 'Square 1:1' : 'Vertical 9:16');
+      const sid = 'S' + String(idx + 1).padStart(2, '0');
+      const axis = getAxisSpec(state.axisLock);
+      const isTight = state.tightFramingLock && /^(CLOSE-UP|MACRO|TOP-DOWN)$/i.test(s.camera || '');
+      const phaseTxt = getPhaseGuard(s, idx);
+
+      if (isTight) {
+        return [
+          `${ratioWord} anime film keyframe (${sid}): tight ${s.camera.toLowerCase()} framing, ${s.actionEn}.`,
+          axis.tightRule,
+          `Hands: ${getTightHandsHint(state.character)}.`,
+          phaseTxt,
+          `Lighting: ${state.lighting}, ${axis.lightSide}.`,
+          `Style: ${state.style}.`,
+          `Clean full-bleed composition, NO text, NO numbers, NO subtitles, NO captions, NO watermark.`
+        ].filter(Boolean).join(' ');
+      }
+
+      return [
+        `${ratioWord} anime film keyframe (${sid}): ${s.camera.toLowerCase()} framing, ${s.actionEn}.`,
+        axis.wideRule,
+        `Character/hands: ${state.character}.`,
+        `Environment: ${state.setting}.`,
+        phaseTxt,
+        `Lighting: ${state.lighting}, ${axis.lightSide}.`,
+        `Style: ${state.style}.`,
+        `Clean full-bleed composition, NO text, NO numbers, NO subtitles, NO captions, NO watermark.`
+      ].filter(Boolean).join(' ');
+    }
+
+    function buildFlowPrompt(s) {
+      const axis = getAxisSpec(state.axisLock);
+      return `Smooth natural forward-only 2D anime film motion. ${s.actionEn}. Subtle natural steam, drifting golden light motes, and gentle organic movement. Static or ultra-gentle slow push-in camera. ${axis.flowGuard} Keep exact style and anatomy consistent. Audio: ${s.sfx}. No speech, no talking, no voiceover, no background music, no singing, no text overlay.`;
+    }
+
+    function buildPublishPack() {
+      const tags = state.mode === 'healing'
+        ? '#ghiblistyle #cozyanime #slowliving #asmrnature #morningroutine #khmerlife'
+        : '#ghiblistyle #asmrcooking #cozyanime #khmerfood #foodasmr #animefood';
+      const hookEn = state.mode === 'healing'
+        ? `Peaceful morning vibes • ${state.titleEn} (Sound On 🎧)`
+        : `Cozy ASMR Cooking • ${state.titleEn} (Sound On 🎧)`;
+      return [
+        `${state.titleKm} — ${state.titleEn} ✨`,
+        `${hookEn}`,
+        `No voiceover, just warm cozy visuals and crisp natural sounds.`,
+        '',
+        tags
+      ].join('\n');
+    }
+
+    function getEffectiveShotDuration(idx) {
+      const s = state.shots[idx];
+      const baseDur = s ? (parseFloat(s.dur) || 4.0) : 4.0;
+      const vObj = state.customShotVideos[idx];
+      if (state.useFullClipDuration && vObj && vObj.duration > 0) {
+        const st = Math.max(0, parseFloat(vObj.trimStart) || 0);
+        return Math.max(0.4, vObj.duration - st);
+      }
+      return baseDur;
+    }
+
+    function getUploadedVideoCount() {
+      let c = 0;
+      state.shots.forEach(function (_, i) {
+        if (state.customShotVideos[i] && state.customShotVideos[i].url) c++;
+      });
+      return c;
+    }
+
+    function getMissingShotIds() {
+      const miss = [];
+      for (let i = 0; i < state.shots.length; i++) {
+        if (!state.customShotVideos[i] || !state.customShotVideos[i].url) {
+          miss.push('S' + String(i + 1).padStart(2, '0'));
+        }
+      }
+      return miss;
+    }
+
+    function buildFfmpegCommand() {
+      const slug = slugify(state.titleEn);
+      const hasAnyVideo = getUploadedVideoCount() > 0;
+      const missingIds = hasAnyVideo ? getMissingShotIds() : [];
+      const activeEntries = [];
+      state.shots.forEach(function (s, i) {
+        const vObj = state.customShotVideos[i];
+        if (hasAnyVideo && state.skipMissingVideos && !vObj) return;
+        activeEntries.push({ s: s, i: i, vObj: vObj });
+      });
+
+      if (!activeEntries.length) {
+        return '# មិនទាន់មានប្លង់សម្រាប់ផ្គុំទេ។';
+      }
+
+      const target = state.ratio === '16:9' ? '1920:1080' : (state.ratio === '1:1' ? '1080:1080' : '1080:1920');
+      const inputs = activeEntries.map(function (entry) {
+        const fname = (entry.vObj && entry.vObj.name)
+          ? entry.vObj.name.replace(/"/g, '')
+          : ('S' + String(entry.i + 1).padStart(2, '0') + '.mp4');
+        return '-i "' + fname + '"';
+      }).join(' ');
+
+      const filterParts = [];
+      let concatInputs = '';
+      activeEntries.forEach(function (entry, k) {
+        const vObj = entry.vObj;
+        const st = vObj ? Math.max(0, parseFloat(vObj.trimStart) || 0) : 0;
+        const rawDur = getEffectiveShotDuration(entry.i);
+        const enVal = (vObj && vObj.duration > st) ? Math.min(vObj.duration, st + rawDur) : (st + rawDur);
+        const en = Math.max(st + 0.1, enVal).toFixed(2);
+        const stStr = st.toFixed(2);
+        filterParts.push(`[${k}:v]trim=start=${stStr}:end=${en},setpts=PTS-STARTPTS,scale=${target}:force_original_aspect_ratio=increase,crop=${target}[v${k}]`);
+        filterParts.push(`[${k}:a]atrim=start=${stStr}:end=${en},asetpts=PTS-STARTPTS[a${k}]`);
+        concatInputs += `[v${k}][a${k}]`;
+      });
+
+      filterParts.push(`${concatInputs}concat=n=${activeEntries.length}:v=1:a=1[vc][ac]`);
+      filterParts.push(`[ac]loudnorm=I=-14:TP=-1.5:LRA=11[aout]`);
+      const missingNote = missingIds.length ? `\n# Missing clips skipped/pending: ${missingIds.join(', ')}` : '';
+      if (state.customAudioUrl && state.customAudioName) {
+        const audioInputIdx = activeEntries.length;
+        const safeAudioName = state.customAudioName.replace(/"/g, '');
+        return `# Windows CMD: chcp 65001\n# Folder: projects/asmr_shorts/${slug}/${missingNote}\nffmpeg -y ${inputs} -stream_loop -1 -i "${safeAudioName}" \\\n  -filter_complex "${filterParts.join(';')};[${audioInputIdx}:a]volume=${state.customAudioVol.toFixed(2)}[abg];[aout][abg]amix=inputs=2:duration=first:dropout_transition=2[amix]" \\\n  -map "[vc]" -map "[amix]" -c:v libx264 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k \\\n  ${slug}_final_asmr.mp4`;
+      }
+      return `# Windows CMD: chcp 65001\n# Folder: projects/asmr_shorts/${slug}/${missingNote}\nffmpeg -y ${inputs} \\\n  -filter_complex "${filterParts.join(';')}" \\\n  -map "[vc]" -map "[aout]" -c:v libx264 -pix_fmt yuv420p -r 30 -c:a aac -b:a 192k \\\n  ${slug}_final_asmr.mp4`;
+    }
+
+    function buildPromptsMarkdown() {
+      const slug = slugify(state.titleEn);
+      const total = state.shots.reduce(function (acc, _, i) { return acc + getEffectiveShotDuration(i); }, 0);
+      const fence = '```';
+      const lines = [
+        `# ${state.titleKm} (${state.titleEn})`,
+        `- Project Folder: projects/asmr_shorts/${slug}/`,
+        `- Mode: ${state.mode === 'healing' ? 'Slow Healing' : 'Fast Food ASMR'} | Ratio: ${state.ratio} | Shots: ${state.shots.length} | Duration: ${total.toFixed(1)}s`,
+        `- Audio Rule: ZERO Voiceover / ZERO Lip-Sync / Native ASMR SFX Only (-14 LUFS)`,
+        '',
+        '## 1. Master 4x4 Storyboard Grid Prompt (0-Credit Lock)',
+        fence + 'text',
+        buildMasterGridPrompt(),
+        fence,
+        '',
+        '## 2. Sequential Keyframes & Google Flow Prompts',
+        ''
+      ];
+      state.shots.forEach(function (s, i) {
+        const sid = 'S' + String(i + 1).padStart(2, '0');
+        lines.push(`### ${sid} — ${s.actionKm} (${getEffectiveShotDuration(i).toFixed(1)}s | ${s.camera})`);
+        lines.push(`- **Keyframe Prompt (${state.ratio}):** ${buildKeyframePrompt(s, i)}`);
+        lines.push(`- **Google Flow Prompt:** ${buildFlowPrompt(s)}`);
+        lines.push(`- **ASMR Sound Cue:** ${s.sfx}`);
+        lines.push('');
+      });
+      lines.push('## 3. FFmpeg Assembly Command');
+      lines.push(fence + 'bash');
+      lines.push(buildFfmpegCommand());
+      lines.push(fence);
+      lines.push('');
+      lines.push('## 4. Publish Pack');
+      lines.push(buildPublishPack());
+      return lines.join('\n');
+    }
+
+    function buildTimelineCsv() {
+      const header = 'shot_id,start_s,end_s,duration_s,camera,action_km,action_en,asmr_sfx';
+      let t = 0;
+      const rows = state.shots.map(function (s, i) {
+        const d = getEffectiveShotDuration(i);
+        const start = t;
+        const end = t + d;
+        t = end;
+        return [
+          'S' + String(i + 1).padStart(2, '0'),
+          start.toFixed(2),
+          end.toFixed(2),
+          d.toFixed(2),
+          csvCell(s.camera),
+          csvCell(s.actionKm),
+          csvCell(s.actionEn),
+          csvCell(s.sfx)
+        ].join(',');
+      });
+      return [header].concat(rows).join('\n');
+    }
+
+    function buildNewSkillMd() {
+      return [
+        '---',
+        'name: khmer-comic-short',
+        'description: Cozy 2D Anime / Ghibli-style 9:16 ASMR & Slow Healing short video workflow (zero voiceover, zero lip-sync, Master 4x4 Grid Lock, full clip or custom cut stitching).',
+        '---',
+        '',
+        '# @khmer-comic-short — Cozy Anime ASMR Shorts (No Voiceover)',
+        '',
+        '## Core Rules',
+        '1. ZERO Voiceover / ZERO Lip-Sync: Use native ASMR SFX & natural ambience only.',
+        '2. Full-Bleed Language-Free Frames: Keep final 9:16 frames free of subtitles or watermarks.',
+        '3. 0-Credit Master 4x4 Grid Lock: Lock character hands, outfit, lighting, stove/table, and props first.',
+        '4. Strict 180-Degree Screen Direction & Phase Isolation: Lock cook/window side across ALL shots, strip room/stove from MACRO/CLOSE-UP prompts so AI stays zoomed in, and never leak cooked dishes into raw prep.',
+        '5. Clip Duration Flexibility: Supports both quick cuts (1.0-2.5s) and Full Clip (4.0s+) mode to preserve natural Google Flow motion.',
+        '6. Encoding & Isolation: Use utf-8-sig and save under projects/asmr_shorts/<slug>/.',
+        '7. Audio Loudness: Normalize final track to -14 LUFS (loudnorm=I=-14:TP=-1.5:LRA=11).'
+      ].join('\n');
+    }
+
+    // =========================================================
+    // 6. MEDIA HANDLERS: 4x4 GRID SLICER + BULK VIDEO UPLOAD
+    // =========================================================
+    function getPanelVisualHtml(idx, icon, isPreview) {
+      const vObj = state.customShotVideos[idx];
+      if (!isPreview && vObj && vObj.url) {
+        const trimAt = Math.max(0, parseFloat(vObj.trimStart) || 0);
+        return `<video data-hover-vid data-start-at="${trimAt.toFixed(2)}" src="${vObj.url}" class="w-full h-full object-cover block bg-black" muted loop playsinline preload="metadata"></video>
+          <span class="pointer-events-none absolute bottom-1.5 right-1.5 px-1.5 py-0.5 rounded bg-matcha-500/90 text-white text-[9px] font-bold shadow">🎬</span>`;
+      }
+      const imgUrl = state.customShotImages[idx] || state.slicedPanels[idx];
+      if (imgUrl) {
+        const animClass = (isPreview && state.playing) ? `kb-anim-${idx % 4} shot-fade-in` : '';
+        const durStyle = (isPreview && state.playing) ? `style="--kb-dur: ${getEffectiveShotDuration(idx).toFixed(2)}s"` : '';
+        return `<img src="${imgUrl}" alt="Shot ${idx + 1}" ${durStyle} class="w-full h-full object-cover block ${animClass}">`;
+      }
+      return getSceneSvg(icon || 'hero', state.lighting);
+    }
+
+    function bindHoverVideos(rootEl) {
+      if (!rootEl) return;
+      rootEl.querySelectorAll('video[data-hover-vid]').forEach(function (vid) {
+        const startAt = parseFloat(vid.dataset.startAt) || 0;
+        const seekToStart = function () {
+          try {
+            if (startAt > 0 && Number.isFinite(vid.duration)) {
+              vid.currentTime = Math.min(startAt, Math.max(0, vid.duration - 0.1));
+            }
+          } catch (err) {}
+        };
+        if (vid.readyState >= 1) seekToStart();
+        else vid.addEventListener('loadedmetadata', seekToStart, { once: true });
+
+        const parent = vid.parentElement || vid;
+        parent.addEventListener('mouseenter', function () {
+          vid.play().catch(function () {});
+        });
+        parent.addEventListener('mouseleave', function () {
+          try {
+            vid.pause();
+            seekToStart();
+          } catch (err) {}
+        });
+      });
+    }
+
+    function sliceMasterGridFromDataUrl(dataUrl, trimPct) {
+      if (!dataUrl) return;
+      const pct = Math.max(0, Math.min(6, parseFloat(trimPct) || 0)) / 100;
+      const img = new Image();
+      img.onload = function () {
+        try {
+          const cellW = img.naturalWidth / 4;
+          const cellH = img.naturalHeight / 4;
+          const padX = cellW * pct;
+          const padY = cellH * pct;
+          const srcW = Math.max(8, cellW - padX * 2);
+          const srcH = Math.max(8, cellH - padY * 2);
+
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(srcW);
+          canvas.height = Math.round(srcH);
+          const ctx = canvas.getContext('2d');
+
+          const panels = [];
+          for (let r = 0; r < 4; r++) {
+            for (let c = 0; c < 4; c++) {
+              ctx.clearRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(
+                img,
+                c * cellW + padX,
+                r * cellH + padY,
+                srcW,
+                srcH,
+                0,
+                0,
+                canvas.width,
+                canvas.height
+              );
+              panels.push(canvas.toDataURL('image/jpeg', 0.9));
+            }
+          }
+          state.slicedPanels = panels;
+          const btnDl = document.getElementById('btnDownloadAllSlices');
+          const btnClr = document.getElementById('btnClearGridImage');
+          const trimBar = document.getElementById('gridTrimBar');
+          if (btnDl) btnDl.classList.remove('hidden');
+          if (btnClr) btnClr.classList.remove('hidden');
+          if (trimBar) trimBar.classList.remove('hidden');
+          renderMasterGrid();
+          renderShotsList();
+          renderPreviewFrame();
+          showToast('បានកាត់រូប 4×4 ចេញជា 16 ប្លង់រួចរាល់!', '✂️');
+        } catch (err) {
+          showToast('មិនអាចកាត់រូបបានទេ: ' + (err && err.message ? err.message : 'Error'), '⚠️');
+        }
+      };
+      img.onerror = function () {
+        showToast('មិនអាចអានរូបភាព 4×4 បានទេ', '⚠️');
+      };
+      img.src = dataUrl;
+    }
+
+    function handleGridFile(file) {
+      if (!file || !/^image\//.test(file.type)) {
+        showToast('សូមជ្រើសរើសរូបភាព (.jpg/.png/.webp)', '⚠️');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        state.masterGridImageDataUrl = ev.target.result;
+        sliceMasterGridFromDataUrl(state.masterGridImageDataUrl, state.sliceTrimPct);
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function downloadAllSlicedPanels() {
+      if (!state.slicedPanels.length) {
+        showToast('មិនទាន់មានរូបកាត់រួចទេ', '⚠️');
+        return;
+      }
+      const slug = slugify(state.titleEn);
+
+      // Prefer single .zip archive so mobile/Safari/Chrome never blocks multi-downloads
+      if (typeof JSZip !== 'undefined') {
+        try {
+          showToast('កំពុងខ្ចប់រូបទាំង 16 ជាឯកសារ ZIP...', '📦');
+          const zip = new JSZip();
+          const folder = zip.folder(slug + '_16_panels');
+          state.slicedPanels.forEach(function (dataUrl, i) {
+            const parts = String(dataUrl).split(',');
+            if (parts.length > 1) {
+              const name = slug + '_S' + String(i + 1).padStart(2, '0') + '.jpg';
+              folder.file(name, parts[1], { base64: true });
+            }
+          });
+          const blob = await zip.generateAsync({ type: 'blob' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = slug + '_16_panels.zip';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+          showToast('ទាញយក ' + slug + '_16_panels.zip រួចរាល់!', '🎉');
+          return;
+        } catch (err) {
+          showToast('ខ្ចប់ ZIP មិនបាន — កំពុងសាកទាញយកម្ដងមួយៗ', '⚠️');
+        }
+      }
+
+      // Fallback: sequential individual downloads if JSZip is unavailable offline
+      state.slicedPanels.forEach(function (url, i) {
+        setTimeout(function () {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = slug + '_S' + String(i + 1).padStart(2, '0') + '.jpg';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }, i * 250);
+      });
+      showToast('កំពុងទាញយកប្លង់ទាំង 16...', '⬇');
+    }
+
+    function probeVideoDuration(url) {
+      return new Promise(function (resolve) {
+        const temp = document.createElement('video');
+        temp.preload = 'metadata';
+        temp.muted = true;
+        let done = false;
+        const finish = function (dur) {
+          if (done) return;
+          done = true;
+          temp.src = '';
+          resolve(Number.isFinite(dur) && dur > 0 ? dur : 4.0);
+        };
+        temp.onloadedmetadata = function () { finish(temp.duration); };
+        temp.onerror = function () { finish(4.0); };
+        setTimeout(function () { finish(4.0); }, 2500);
+        temp.src = url;
+      });
+    }
+
+    function detectShotIndexFromName(filename) {
+      const base = String(filename || '');
+      // Matches S01, s16, shot_04, 01_, etc.
+      const m1 = base.match(/(?:^|[^a-z0-9])s0*(\d{1,2})(?:[^0-9]|$)/i);
+      if (m1) {
+        const num = parseInt(m1[1], 10);
+        if (num >= 1 && num <= 24) return num - 1;
+      }
+      const m2 = base.match(/^0*(\d{1,2})(?:[^0-9]|$)/);
+      if (m2) {
+        const num = parseInt(m2[1], 10);
+        if (num >= 1 && num <= 24) return num - 1;
+      }
+      return -1;
+    }
+
+    function ensureShotCapacity(targetLen) {
+      if (targetLen <= state.shots.length) return;
+      const templates = buildShotTemplates(state.mode, state.titleKm, state.props, state.titleEn);
+      while (state.shots.length < targetLen) {
+        const idx = state.shots.length;
+        const tpl = templates[idx] || {
+          actionKm: `ប្លង់បន្ត S${String(idx + 1).padStart(2, '0')}`,
+          actionEn: `continued cozy anime scene shot ${idx + 1}`,
+          camera: 'CLOSE-UP',
+          dur: 4.0,
+          icon: 'hero',
+          sfx: 'natural gentle ambient kitchen sound'
+        };
+        state.shots.push(Object.assign({}, tpl));
+      }
+      state.shotCount = state.shots.length;
+      const sel = document.getElementById('selectShotCount');
+      if (sel && [6, 8, 9, 12, 16].indexOf(state.shotCount) !== -1) {
+        sel.value = String(state.shotCount);
+      }
+    }
+
+    function revokeVideoAt(idx) {
+      const existing = state.customShotVideos[idx];
+      if (existing && existing.url) {
+        try { URL.revokeObjectURL(existing.url); } catch (e) {}
+      }
+      delete state.customShotVideos[idx];
+    }
+
+    async function attachVideoToShot(idx, file) {
+      if (!file) return;
+      ensureShotCapacity(idx + 1);
+      revokeVideoAt(idx);
+      const url = URL.createObjectURL(file);
+      const dur = await probeVideoDuration(url);
+      state.customShotVideos[idx] = {
+        url: url,
+        name: file.name || ('S' + String(idx + 1).padStart(2, '0') + '.mp4'),
+        duration: dur,
+        trimStart: 0
+      };
+      renderStats();
+      renderMissingAlert();
+      renderMasterGrid();
+      renderShotsList();
+      renderPreviewFrame();
+      renderTimeline();
+      renderExport();
+    }
+
+    async function handleBulkVideoFiles(fileList) {
+      const files = Array.from(fileList || []).filter(function (f) {
+        return /^video\//.test(f.type) || /\.(mp4|mov|webm|m4v|mkv)$/i.test(f.name);
+      });
+      if (!files.length) {
+        showToast('រកមិនឃើញឯកសារវីដេអូទេ (.mp4 / .mov / .webm)', '⚠️');
+        return;
+      }
+
+      // First sort files smartly by detected shot index or natural name
+      const mapped = files.map(function (f) {
+        return { file: f, detectedIdx: detectShotIndexFromName(f.name) };
+      });
+      const anyDetected = mapped.some(function (m) { return m.detectedIdx >= 0; });
+
+      let maxIdxNeeded = state.shots.length - 1;
+      if (anyDetected) {
+        mapped.forEach(function (m) {
+          if (m.detectedIdx > maxIdxNeeded) maxIdxNeeded = m.detectedIdx;
+        });
+        ensureShotCapacity(maxIdxNeeded + 1);
+      } else {
+        mapped.sort(function (a, b) {
+          return a.file.name.localeCompare(b.file.name, undefined, { numeric: true });
+        });
+        ensureShotCapacity(Math.max(state.shots.length, mapped.length));
+      }
+
+      let placed = 0;
+      const usedSlots = {};
+      for (let i = 0; i < mapped.length; i++) {
+        let targetIdx = mapped[i].detectedIdx;
+        if (targetIdx < 0 || usedSlots[targetIdx]) {
+          // Find first free slot
+          let slot = 0;
+          while (usedSlots[slot] || state.customShotVideos[slot]) slot++;
+          if (slot >= state.shots.length) ensureShotCapacity(slot + 1);
+          targetIdx = slot;
+        }
+        usedSlots[targetIdx] = true;
+        await attachVideoToShot(targetIdx, mapped[i].file);
+        placed++;
+      }
+
+      const missing = getMissingShotIds();
+      if (missing.length && placed > 1) {
+        showToast(`ដាក់បាន ${placed} វីដេអូ! បាត់: ${missing.join(', ')}`, '⚠️');
+      } else {
+        showToast(`បានដាក់វីដេអូ Flow ចំនួន ${placed} ឯកសារតាមលំដាប់រួចរាល់!`, '🎬');
+      }
+    }
+
+    function attachImageToShot(idx, file) {
+      if (!file || !/^image\//.test(file.type)) {
+        showToast('សូមជ្រើសរើសរូបភាព (.jpg/.png/.webp)', '⚠️');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        state.customShotImages[idx] = ev.target.result;
+        renderMasterGrid();
+        renderShotsList();
+        renderPreviewFrame();
+        showToast('បានប្ដូររូប S' + String(idx + 1).padStart(2, '0') + '!', '🖼');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // =========================================================
+    // 7. WEB AUDIO SYNTH FALLBACK (For Silent Wireframe Preview)
+    // =========================================================
+    function getAudioContext() {
+      if (!state.audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          try { state.audioCtx = new AC(); } catch (e) {}
+        }
+      }
+      if (state.audioCtx && state.audioCtx.state === 'suspended') {
+        state.audioCtx.resume().catch(function () {});
+      }
+      return state.audioCtx;
+    }
+
+    function playSynthCue(icon) {
+      const ctx = getAudioContext();
+      if (!ctx) return;
+      try {
+        const now = ctx.currentTime;
+        if (icon === 'chop' || icon === 'fire' || icon === 'pan' || icon === 'sauce') {
+          // Gentle short soft noise burst mimicking ASMR tap/sizzle
+          const len = Math.floor(ctx.sampleRate * 0.14);
+          const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < len; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (len * 0.35));
+          }
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const filter = ctx.createBiquadFilter();
+          filter.type = icon === 'chop' ? 'bandpass' : 'highpass';
+          filter.frequency.value = icon === 'chop' ? 1200 : 2800;
+          const gain = ctx.createGain();
+          gain.gain.value = 0.08;
+          src.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          src.start(now);
+        } else {
+          // Soft warm bell ping for calm shots
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(523.25, now);
+          osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.18);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.26);
+        }
+      } catch (err) {}
+    }
+
+    // =========================================================
+    // 8. RENDER FUNCTIONS (Modular & Fast)
+    // =========================================================
+    function populateOptionSelects() {
+      const fill = function (selectId, list) {
+        const el = document.getElementById(selectId);
+        if (!el) return;
+        let html = '<option value="">— កែផ្ទាល់ខ្លួន (Custom) —</option>';
+        list.forEach(function (item) {
+          html += `<option value="${escapeHtml(item.value)}">${escapeHtml(item.label)}</option>`;
+        });
+        el.innerHTML = html;
+      };
+      fill('selectLightingPreset', LIGHTING_OPTIONS);
+      fill('selectCharacterPreset', CHARACTER_OPTIONS);
+      fill('selectSettingPreset', SETTING_OPTIONS);
+      fill('selectStylePreset', STYLE_OPTIONS);
+    }
+
+    function syncPresetSelect(selectId, list, currentValue) {
+      const el = document.getElementById(selectId);
+      if (!el) return;
+      const found = list.some(function (item) { return item.value === currentValue; });
+      el.value = found ? currentValue : '';
+    }
+
+    function renderPresets() {
+      const box = document.getElementById('presetButtons');
+      if (!box) return;
+      box.innerHTML = PRESETS.map(function (p) {
+        return `<button data-preset-id="${p.id}" type="button" class="px-2.5 py-2 rounded-xl bg-white hover:bg-cream-200 dark:bg-espresso-950 dark:hover:bg-espresso-800 border border-cream-300 dark:border-espresso-700 text-left transition min-h-[46px] flex items-center gap-2">
+          <span class="text-base shrink-0">${p.emoji}</span>
+          <span class="min-w-0">
+            <span class="block text-[11px] font-bold truncate">${escapeHtml(p.shortLabel)}</span>
+            <span class="block text-[9px] opacity-65 uppercase">${p.mode}</span>
+          </span>
+        </button>`;
+      }).join('');
+      box.querySelectorAll('[data-preset-id]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          loadPreset(btn.dataset.presetId);
+        });
+      });
+    }
+
+    function syncFormFromState() {
+      document.getElementById('inputTitleKm').value = state.titleKm;
+      document.getElementById('inputTitleEn').value = state.titleEn;
+      document.getElementById('selectRatio').value = state.ratio;
+      const selCount = document.getElementById('selectShotCount');
+      if ([6, 8, 9, 12, 16].indexOf(state.shotCount) !== -1) {
+        selCount.value = String(state.shotCount);
+      }
+      document.getElementById('inputLighting').value = state.lighting;
+      document.getElementById('inputCharacter').value = state.character;
+      document.getElementById('inputSetting').value = state.setting;
+      document.getElementById('inputStyle').value = state.style;
+      document.getElementById('inputProps').value = state.props;
+      syncPresetSelect('selectLightingPreset', LIGHTING_OPTIONS, state.lighting);
+      syncPresetSelect('selectCharacterPreset', CHARACTER_OPTIONS, state.character);
+      syncPresetSelect('selectSettingPreset', SETTING_OPTIONS, state.setting);
+      syncPresetSelect('selectStylePreset', STYLE_OPTIONS, state.style);
+
+      document.getElementById('selectAxisLock').value = state.axisLock;
+      document.getElementById('chkTightFraming').checked = Boolean(state.tightFramingLock);
+      document.getElementById('chkPhaseLock').checked = Boolean(state.phaseLock);
+      const axisBadge = document.getElementById('axisLockBadge');
+      if (axisBadge) axisBadge.textContent = getAxisSpec(state.axisLock).shortBadge;
+
+      const isAsmr = state.mode === 'asmr';
+      document.getElementById('btnModeAsmr').className = isAsmr
+        ? 'px-2.5 py-2.5 rounded-xl border-2 border-terracotta-500 bg-terracotta-500/12 text-left transition min-h-[54px]'
+        : 'px-2.5 py-2.5 rounded-xl border border-cream-300 dark:border-espresso-700 bg-cream-50 dark:bg-espresso-950 text-left transition min-h-[54px] opacity-75 hover:opacity-100';
+      document.getElementById('btnModeHealing').className = !isAsmr
+        ? 'px-2.5 py-2.5 rounded-xl border-2 border-matcha-500 bg-matcha-500/12 text-left transition min-h-[54px]'
+        : 'px-2.5 py-2.5 rounded-xl border border-cream-300 dark:border-espresso-700 bg-cream-50 dark:bg-espresso-950 text-left transition min-h-[54px] opacity-75 hover:opacity-100';
+
+      document.getElementById('chkFullClip').checked = Boolean(state.useFullClipDuration);
+      document.getElementById('chkSkipMissing').checked = Boolean(state.skipMissingVideos);
+      document.getElementById('chkUseVideoAudio').checked = Boolean(state.useVideoAudio);
+      document.getElementById('chkHidePreviewText').checked = Boolean(state.hidePreviewText);
+
+      const btnFullQuick = document.getElementById('btnFullClipQuick');
+      if (btnFullQuick) {
+        btnFullQuick.textContent = state.useFullClipDuration ? '✅ ប្រវែងពេញ (Full Clip)' : '○ ប្រវែងពេញ (Full Clip)';
+        btnFullQuick.className = state.useFullClipDuration
+          ? 'px-2.5 py-1.5 rounded-lg bg-matcha-500 text-white text-[11px] font-bold shadow-sm transition min-h-[32px]'
+          : 'px-2.5 py-1.5 rounded-lg bg-white hover:bg-cream-200 dark:bg-espresso-800 dark:hover:bg-espresso-700 border border-cream-300 dark:border-espresso-700 text-[11px] font-bold transition min-h-[32px]';
+      }
+
+      const frame = document.getElementById('previewFrame');
+      frame.classList.remove('preview-ratio-9-16', 'preview-ratio-16-9', 'preview-ratio-1-1');
+      if (state.ratio === '16:9') frame.classList.add('preview-ratio-16-9');
+      else if (state.ratio === '1:1') frame.classList.add('preview-ratio-1-1');
+      else frame.classList.add('preview-ratio-9-16');
+    }
+
+    function renderStats() {
+      const vidCount = getUploadedVideoCount();
+      const hasAnyVideo = vidCount > 0;
+      let total = 0;
+      let count = 0;
+      state.shots.forEach(function (_, i) {
+        if (hasAnyVideo && state.skipMissingVideos && !state.customShotVideos[i]) return;
+        total += getEffectiveShotDuration(i);
+        count++;
+      });
+      const avg = count ? total / count : 0;
+      document.getElementById('statDuration').textContent = total.toFixed(1) + 's';
+      document.getElementById('statShots').textContent = String(count);
+      document.getElementById('statAvg').textContent = avg.toFixed(1) + 's';
+      document.getElementById('headerStatDur').textContent = total.toFixed(1) + 's';
+      document.getElementById('headerStatVids').textContent = String(vidCount);
+      document.getElementById('uploadedVideoCountBadge').textContent = vidCount + ' វីដេអូ';
+      document.getElementById('btnClearAllVideos').classList.toggle('hidden', vidCount === 0);
+    }
+
+    function renderMissingAlert() {
+      const alertBox = document.getElementById('missingVideosAlert');
+      const vidCount = getUploadedVideoCount();
+      const missing = getMissingShotIds();
+      if (vidCount > 0 && missing.length > 0) {
+        alertBox.classList.remove('hidden');
+        alertBox.innerHTML = `<span>⚠️</span><span>មាន <strong>${vidCount}/${state.shots.length}</strong> វីដេអូ — ខ្វះ: <strong class="font-mono">${missing.join(', ')}</strong>។ បើបងធីក «រំលងប្លង់គ្មានវីដេអូ» កម្មវិធីនឹងរំលងវាដោយស្វ័យប្រវត្តិពេលផ្គុំ!</span>`;
+      } else {
+        alertBox.classList.add('hidden');
+      }
+    }
+
+    function renderMasterGrid() {
+      const grid = document.getElementById('masterGridContainer');
+      const totalCells = Math.max(16, state.shots.length);
+      let html = '';
+      for (let i = 0; i < totalCells; i++) {
+        const s = state.shots[i];
+        const hasShot = Boolean(s);
+        const sid = String(i + 1).padStart(2, '0');
+        const hasVid = Boolean(state.customShotVideos[i]);
+        html += `<button type="button" ${hasShot ? `data-edit-idx="${i}"` : 'disabled'} class="group text-left rounded-xl overflow-hidden bg-white dark:bg-espresso-950 border ${hasVid ? 'border-matcha-500' : 'border-cream-300 dark:border-espresso-800'} shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${hasShot ? 'cursor-pointer' : 'opacity-40 cursor-default'}">
+          <div class="aspect-[4/3] relative bg-espresso-900 overflow-hidden">
+            ${hasShot ? getPanelVisualHtml(i, s.icon, false) : getSceneSvg('vista', state.lighting)}
+            <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/65 text-cream-50 font-mono text-[9px] font-bold leading-none">${sid}</span>
+            ${hasShot ? `<span class="absolute top-1.5 right-1.5 px-1.5 py-0.5 rounded bg-black/55 text-cream-100 font-mono text-[9px] leading-none">${getEffectiveShotDuration(i).toFixed(1)}s</span>` : ''}
+          </div>
+          <div class="p-2">
+            <div class="text-[11px] font-bold truncate">${hasShot ? escapeHtml(s.actionKm) : 'ទំនេរ'}</div>
+            <div class="text-[9px] font-mono opacity-65 mt-0.5">${hasShot ? escapeHtml(s.camera) : 'EMPTY'}</div>
+          </div>
+        </button>`;
+      }
+      grid.innerHTML = html;
+      grid.querySelectorAll('[data-edit-idx]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openEditModal(parseInt(btn.dataset.editIdx, 10));
+        });
+      });
+      bindHoverVideos(grid);
+      document.getElementById('gridPromptText').textContent = buildMasterGridPrompt();
+    }
+
+    function renderShotsList() {
+      const container = document.getElementById('shotsListContainer');
+      const vidCount = getUploadedVideoCount();
+      let t = 0;
+      const cards = state.shots.map(function (s, idx) {
+        const vObj = state.customShotVideos[idx];
+        const isSkipped = vidCount > 0 && state.skipMissingVideos && !vObj;
+        const d = getEffectiveShotDuration(idx);
+        const start = t;
+        const end = isSkipped ? t : t + d;
+        t = end;
+
+        if (state.shotFilter === 'hook' && idx > 1) return '';
+        if (state.shotFilter === 'mid' && (idx <= 1 || idx >= state.shots.length - 1)) return '';
+        if (state.shotFilter === 'end' && idx !== state.shots.length - 1) return '';
+
+        const sId = 'S' + String(idx + 1).padStart(2, '0');
+        const isHook = idx === 0;
+        const maxTrim = state.useFullClipDuration
+          ? (vObj && vObj.duration > 0.6 ? Math.max(0, vObj.duration - 0.5) : 0)
+          : (vObj && vObj.duration > d ? Math.max(0, vObj.duration - d) : 0);
+        const curTrim = vObj ? Math.min(maxTrim, Math.max(0, parseFloat(vObj.trimStart) || 0)) : 0;
+        const trimEndDisplay = (state.useFullClipDuration && vObj && vObj.duration > curTrim) ? vObj.duration : (curTrim + d);
+        const rangeLabel = isSkipped ? 'រំលង (គ្មានវីដេអូ)' : (start.toFixed(1) + 's → ' + end.toFixed(1) + 's');
+        const kfPrompt = buildKeyframePrompt(s, idx);
+        const flPrompt = buildFlowPrompt(s);
+
+        return `<article data-drop-shot="${idx}" class="rounded-2xl bg-cream-50/90 dark:bg-espresso-950/75 border ${vObj ? 'border-matcha-500/60' : 'border-cream-300 dark:border-espresso-800'} p-3 sm:p-3.5 flex flex-col sm:flex-row gap-3 transition">
+          <!-- Left Media Thumbnail & Buttons -->
+          <div class="sm:w-36 shrink-0 space-y-1.5">
+            <div class="aspect-[4/3] rounded-xl overflow-hidden bg-espresso-900 relative border border-cream-300 dark:border-espresso-700">
+              ${getPanelVisualHtml(idx, s.icon, false)}
+              <span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/70 text-cream-50 font-mono text-[10px] font-bold">${sId}</span>
+              ${isHook ? '<span class="absolute bottom-1.5 left-1.5 px-1.5 py-0.5 rounded bg-terracotta-500 text-white text-[9px] font-extrabold">⚡ HOOK</span>' : ''}
+            </div>
+            <div class="grid grid-cols-2 gap-1">
+              <label class="cursor-pointer py-1.5 px-1 rounded-lg bg-matcha-500/15 hover:bg-matcha-500/25 text-matcha-600 dark:text-emerald-300 text-[10px] font-bold text-center transition">
+                🎬 វីដេអូ
+                <input type="file" accept="video/*" data-shot-vid-input="${idx}" class="hidden">
+              </label>
+              <label class="cursor-pointer py-1.5 px-1 rounded-lg bg-cream-200 hover:bg-cream-300 dark:bg-espresso-800 dark:hover:bg-espresso-700 text-[10px] font-bold text-center transition">
+                🖼 រូប
+                <input type="file" accept="image/*" data-shot-img-input="${idx}" class="hidden">
+              </label>
+            </div>
+            <div class="flex sm:flex-col items-center sm:items-start justify-between gap-1 text-[10px] font-mono opacity-80">
+              <span>${rangeLabel}</span>
+              <span class="px-1.5 py-0.5 rounded bg-cream-200/80 dark:bg-espresso-800 text-[10px] font-bold">${escapeHtml(s.camera)} • ${d.toFixed(1)}s</span>
+            </div>
+          </div>
+
+          <!-- Right Content -->
+          <div class="flex-1 min-w-0 space-y-2">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="text-xs sm:text-sm font-extrabold leading-snug">${escapeHtml(s.actionKm)}</h3>
+                <p class="text-[11px] font-mono opacity-75 truncate">🔊 ${escapeHtml(s.sfx)}</p>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                ${vObj ? `<button data-remove-vid="${idx}" type="button" title="ដកវីដេអូ" class="px-2 py-1 rounded-lg bg-red-500/15 hover:bg-red-500/25 text-red-700 dark:text-red-300 text-[10px] font-bold">✕ វីដេអូ</button>` : ''}
+                <button data-edit-idx="${idx}" type="button" class="px-2.5 py-1 rounded-lg bg-amberwarm-400/25 hover:bg-amberwarm-400/40 text-espresso-900 dark:text-amberwarm-300 text-[10px] font-bold">✏️ កែ</button>
+              </div>
+            </div>
+
+            ${vObj ? `<div class="rounded-xl bg-matcha-500/10 border border-matcha-500/30 px-2.5 py-1.5 space-y-1">
+              <div class="flex items-center justify-between gap-2 text-[10px] font-mono">
+                <span class="truncate font-bold text-matcha-600 dark:text-emerald-300">🎞 ${escapeHtml(vObj.name)}</span>
+                <span class="shrink-0 opacity-75">${vObj.duration ? vObj.duration.toFixed(1) + 's' : 'OK'}</span>
+              </div>
+              ${maxTrim > 0.05 ? `<div class="flex items-center gap-2 text-[10px] font-mono">
+                <span class="shrink-0 opacity-85">${state.useFullClipDuration ? '🎬 ពេញ' : '✂️ កាត់'}: ${curTrim.toFixed(1)}s → ${trimEndDisplay.toFixed(1)}s</span>
+                <input type="range" min="0" max="${maxTrim.toFixed(2)}" step="0.1" value="${curTrim.toFixed(2)}" data-trim-video="${idx}" class="flex-1 cursor-pointer">
+              </div>` : `<div class="text-[10px] font-mono opacity-80">${state.useFullClipDuration ? '✅ រក្សាប្រវែងពេញ 100%' : 'យក ' + d.toFixed(1) + 's'}</div>`}
+            </div>` : ''}
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+              <div class="rounded-xl bg-white/80 dark:bg-espresso-900 border border-cream-300 dark:border-espresso-800 p-2.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[10px] font-bold">🖼 Keyframe (${state.ratio})</span>
+                  <button data-copy-kf="${idx}" type="button" class="text-[10px] font-bold text-amberwarm-500 hover:underline">Copy</button>
+                </div>
+                <p class="text-[10px] font-mono opacity-80 line-clamp-3 leading-relaxed">${escapeHtml(kfPrompt)}</p>
+              </div>
+              <div class="rounded-xl bg-white/80 dark:bg-espresso-900 border border-cream-300 dark:border-espresso-800 p-2.5">
+                <div class="flex items-center justify-between gap-2 mb-1">
+                  <span class="text-[10px] font-bold text-matcha-600 dark:text-emerald-300">🎬 Google Flow + ASMR</span>
+                  <button data-copy-fl="${idx}" type="button" class="text-[10px] font-bold text-matcha-600 dark:text-emerald-300 hover:underline">Copy</button>
+                </div>
+                <p class="text-[10px] font-mono opacity-80 line-clamp-3 leading-relaxed">${escapeHtml(flPrompt)}</p>
+              </div>
+            </div>
+          </div>
+        </article>`;
+      }).filter(Boolean).join('');
+
+      container.innerHTML = cards || '<div class="text-center py-8 text-xs opacity-70">គ្មានប្លង់ក្នុង Filter នេះទេ។</div>';
+
+      // Bind card events
+      container.querySelectorAll('[data-edit-idx]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          openEditModal(parseInt(btn.dataset.editIdx, 10));
+        });
+      });
+      container.querySelectorAll('[data-copy-kf]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const i = parseInt(btn.dataset.copyKf, 10);
+          copyText(buildKeyframePrompt(state.shots[i], i), 'Keyframe S' + String(i + 1).padStart(2, '0'));
+        });
+      });
+      container.querySelectorAll('[data-copy-fl]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const i = parseInt(btn.dataset.copyFl, 10);
+          copyText(buildFlowPrompt(state.shots[i]), 'Flow Prompt S' + String(i + 1).padStart(2, '0'));
+        });
+      });
+      container.querySelectorAll('[data-shot-vid-input]').forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          const idx = parseInt(inp.dataset.shotVidInput, 10);
+          if (inp.files && inp.files[0]) attachVideoToShot(idx, inp.files[0]);
+        });
+      });
+      container.querySelectorAll('[data-shot-img-input]').forEach(function (inp) {
+        inp.addEventListener('change', function () {
+          const idx = parseInt(inp.dataset.shotImgInput, 10);
+          if (inp.files && inp.files[0]) attachImageToShot(idx, inp.files[0]);
+        });
+      });
+      container.querySelectorAll('[data-remove-vid]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const idx = parseInt(btn.dataset.removeVid, 10);
+          revokeVideoAt(idx);
+          renderStats();
+          renderMissingAlert();
+          renderMasterGrid();
+          renderShotsList();
+          renderPreviewFrame();
+          renderTimeline();
+          renderExport();
+          showToast('បានដកវីដេអូ S' + String(idx + 1).padStart(2, '0'), '🗑');
+        });
+      });
+      container.querySelectorAll('[data-trim-video]').forEach(function (inp) {
+        inp.addEventListener('input', function (e) {
+          const idx = parseInt(inp.dataset.trimVideo, 10);
+          const vObj = state.customShotVideos[idx];
+          if (!vObj) return;
+          vObj.trimStart = parseFloat(e.target.value) || 0;
+          const effDur = getEffectiveShotDuration(idx);
+          const trimEnd = (state.useFullClipDuration && vObj.duration > vObj.trimStart) ? vObj.duration : (vObj.trimStart + effDur);
+          const labelSpan = inp.previousElementSibling;
+          if (labelSpan) {
+            labelSpan.textContent = (state.useFullClipDuration ? '🎬 ពេញ' : '✂️ កាត់') + ': ' + vObj.trimStart.toFixed(1) + 's → ' + trimEnd.toFixed(1) + 's';
+          }
+          renderStats();
+          renderTimeline();
+          document.getElementById('ffmpegCommandText').textContent = buildFfmpegCommand();
+          if (state.currentPlayIdx === idx && state.activeTab === 'preview') renderPreviewFrame();
+        });
+      });
+
+      // Drag & drop directly onto individual shot card
+      container.querySelectorAll('[data-drop-shot]').forEach(function (card) {
+        const idx = parseInt(card.dataset.dropShot, 10);
+        card.addEventListener('dragover', function (e) {
+          e.preventDefault();
+          card.classList.add('drop-active');
+        });
+        card.addEventListener('dragleave', function () {
+          card.classList.remove('drop-active');
+        });
+        card.addEventListener('drop', function (e) {
+          e.preventDefault();
+          card.classList.remove('drop-active');
+          const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (!file) return;
+          if (/^video\//.test(file.type) || /\.(mp4|mov|webm|m4v|mkv)$/i.test(file.name)) {
+            attachVideoToShot(idx, file);
+            showToast('បានដាក់វីដេអូចូល S' + String(idx + 1).padStart(2, '0') + '!', '🎬');
+          } else if (/^image\//.test(file.type)) {
+            attachImageToShot(idx, file);
+          }
+        });
+      });
+
+      bindHoverVideos(container);
+    }
+
+    function renderPreviewFrame() {
+      if (!state.shots.length) return;
+      if (state.currentPlayIdx >= state.shots.length) state.currentPlayIdx = 0;
+      const idx = state.currentPlayIdx;
+      const shot = state.shots[idx];
+      const vObj = state.customShotVideos[idx];
+      const visualLayer = document.getElementById('previewVisualLayer');
+      const liveVideo = document.getElementById('previewLiveVideo');
+      const overlay = document.getElementById('previewOverlayText');
+
+      overlay.style.opacity = state.hidePreviewText ? '0' : '1';
+      document.getElementById('previewShotBadge').textContent = 'S' + String(idx + 1).padStart(2, '0') + ' • ' + getEffectiveShotDuration(idx).toFixed(1) + 's' + (vObj ? ' • 🎬' : '');
+      document.getElementById('previewModePill').textContent = state.mode === 'healing' ? 'HEALING' : 'ASMR';
+      document.getElementById('previewActionCaption').textContent = shot.actionKm;
+      document.getElementById('previewSfxCue').textContent = '🔊 ' + shot.sfx;
+
+      if (vObj && vObj.url) {
+        visualLayer.innerHTML = '';
+        liveVideo.classList.remove('hidden');
+        if (liveVideo.dataset.loadedSrc !== vObj.url) {
+          liveVideo.src = vObj.url;
+          liveVideo.dataset.loadedSrc = vObj.url;
+        }
+        liveVideo.muted = !state.useVideoAudio;
+        const startAt = Math.max(0, parseFloat(vObj.trimStart) || 0);
+        const seekNow = function () {
+          try {
+            if (Math.abs(liveVideo.currentTime - startAt) > 0.25) {
+              liveVideo.currentTime = Math.min(startAt, Math.max(0, (liveVideo.duration || 4) - 0.1));
+            }
+          } catch (e) {}
+          if (state.playing) liveVideo.play().catch(function () {});
+        };
+        if (liveVideo.readyState >= 1) seekNow();
+        else liveVideo.onloadedmetadata = seekNow;
+        if (!state.playing) liveVideo.pause();
+      } else {
+        try { liveVideo.pause(); } catch (e) {}
+        liveVideo.classList.add('hidden');
+        visualLayer.innerHTML = getPanelVisualHtml(idx, shot.icon, true);
+      }
+
+      document.getElementById('btnPlayToggle').textContent = state.playing ? '⏸ ផ្អាក (Pause)' : '▶ ចាក់មើល (Play)';
+    }
+
+    function renderTimeline() {
+      const hasAnyVideo = getUploadedVideoCount() > 0;
+      const total = state.shots.reduce(function (acc, _, i) {
+        if (hasAnyVideo && state.skipMissingVideos && !state.customShotVideos[i]) return acc;
+        return acc + getEffectiveShotDuration(i);
+      }, 0);
+      const activeCount = state.shots.reduce(function (acc, _, i) {
+        return acc + ((hasAnyVideo && state.skipMissingVideos && !state.customShotVideos[i]) ? 0 : 1);
+      }, 0);
+
+      document.getElementById('timelineSummary').textContent = 'សរុប ' + total.toFixed(1) + 's • ' + activeCount + ' cuts';
+      const palette = ['#C85E3B', '#EBA93E', '#558B50', '#4A6582', '#9C5C44', '#6F9A58'];
+      const bar = document.getElementById('timelineBar');
+      bar.innerHTML = state.shots.map(function (_, idx) {
+        if (hasAnyVideo && state.skipMissingVideos && !state.customShotVideos[idx]) return '';
+        const d = getEffectiveShotDuration(idx);
+        const pct = total > 0 ? Math.max(5, (d / total) * 100) : (100 / Math.max(1, activeCount));
+        const active = idx === state.currentPlayIdx;
+        return `<button data-jump-idx="${idx}" type="button" title="S${String(idx + 1).padStart(2, '0')} (${d.toFixed(1)}s)" style="width:${pct}%; min-width:22px; background:${palette[idx % palette.length]}" class="h-full rounded-md text-[9px] font-mono font-bold text-white flex items-center justify-center transition ${active ? 'ring-2 ring-white scale-[1.03]' : 'opacity-85 hover:opacity-100'}">${idx + 1}</button>`;
+      }).join('');
+
+      let t = 0;
+      const tbl = document.getElementById('timelineTable');
+      tbl.innerHTML = state.shots.map(function (s, idx) {
+        const skipped = hasAnyVideo && state.skipMissingVideos && !state.customShotVideos[idx];
+        const d = getEffectiveShotDuration(idx);
+        const st = t;
+        const en = skipped ? t : t + d;
+        t = en;
+        const active = idx === state.currentPlayIdx;
+        return `<button data-jump-idx="${idx}" type="button" class="w-full px-2.5 py-2 flex items-center justify-between gap-2 text-left transition ${skipped ? 'opacity-45 line-through' : (active ? 'bg-terracotta-500/15 font-bold' : 'hover:bg-cream-100 dark:hover:bg-espresso-800/70')}">
+          <span class="font-mono text-[10px] shrink-0">S${String(idx + 1).padStart(2, '0')}</span>
+          <span class="flex-1 truncate">${escapeHtml(s.actionKm)}</span>
+          <span class="font-mono text-[10px] opacity-75 shrink-0">${skipped ? 'រំលង' : (st.toFixed(1) + '–' + en.toFixed(1) + 's')}</span>
+        </button>`;
+      }).join('');
+
+      document.querySelectorAll('[data-jump-idx]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          jumpToShot(parseInt(btn.dataset.jumpIdx, 10));
+        });
+      });
+
+      document.getElementById('ffmpegCommandText').textContent = buildFfmpegCommand();
+    }
+
+    function renderExport() {
+      const box = document.getElementById('checklistContainer');
+      box.innerHTML = CHECKLIST_LABELS.map(function (label, i) {
+        return `<label class="flex items-start gap-2.5 p-2 rounded-xl bg-cream-100/70 dark:bg-espresso-950/70 cursor-pointer">
+          <input type="checkbox" data-chk-idx="${i}" ${state.checklist[i] ? 'checked' : ''} class="mt-0.5 rounded">
+          <span class="${state.checklist[i] ? 'line-through opacity-60' : ''}">${escapeHtml(label)}</span>
+        </label>`;
+      }).join('');
+      box.querySelectorAll('[data-chk-idx]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          state.checklist[parseInt(cb.dataset.chkIdx, 10)] = cb.checked;
+          renderExport();
+        });
+      });
+      document.getElementById('publishPackText').textContent = buildPublishPack();
+      document.getElementById('ffmpegCommandText').textContent = buildFfmpegCommand();
+    }
+
+    function renderAll() {
+      syncFormFromState();
+      renderStats();
+      renderMissingAlert();
+      renderMasterGrid();
+      renderShotsList();
+      renderPreviewFrame();
+      renderTimeline();
+      renderExport();
+    }
+
+    // =========================================================
+    // 9. PLAYBACK ENGINE (Skips Missing Clips Automatically)
+    // =========================================================
+    function getPlayableIndices() {
+      const hasAnyVideo = getUploadedVideoCount() > 0;
+      const list = [];
+      for (let i = 0; i < state.shots.length; i++) {
+        if (hasAnyVideo && state.skipMissingVideos && !state.customShotVideos[i]) continue;
+        list.push(i);
+      }
+      return list.length ? list : [0];
+    }
+
+    function stopPlayback() {
+      state.playing = false;
+      if (state.playTimer) {
+        clearTimeout(state.playTimer);
+        state.playTimer = null;
+      }
+      const liveVideo = document.getElementById('previewLiveVideo');
+      try { liveVideo.pause(); } catch (e) {}
+      const bgAudio = document.getElementById('customAudioEl');
+      if (bgAudio) {
+        try { bgAudio.pause(); } catch (e) {}
+      }
+      renderPreviewFrame();
+    }
+
+    function scheduleCurrentShot() {
+      if (!state.playing) return;
+      if (state.playTimer) clearTimeout(state.playTimer);
+      const shot = state.shots[state.currentPlayIdx];
+      const hasVideo = Boolean(state.customShotVideos[state.currentPlayIdx]);
+      if (!hasVideo || !state.useVideoAudio) {
+        playSynthCue(shot ? shot.icon : 'hero');
+      }
+      const clipSec = getEffectiveShotDuration(state.currentPlayIdx);
+      const ms = Math.max(400, clipSec * 1000);
+      state.playTimer = setTimeout(function () {
+        if (!state.playing) return;
+        const queue = getPlayableIndices();
+        const pos = queue.indexOf(state.currentPlayIdx);
+        const nextIdx = (pos >= 0 && pos + 1 < queue.length) ? queue[pos + 1] : queue[0];
+        if (pos + 1 >= queue.length) {
+          // Completed full sequence
+          stopPlayback();
+          state.currentPlayIdx = queue[0];
+          renderPreviewFrame();
+          renderTimeline();
+          showToast('ចាក់បញ្ចប់វីដេអូទាំងអស់!', '✅');
+          return;
+        }
+        state.currentPlayIdx = nextIdx;
+        renderPreviewFrame();
+        renderTimeline();
+        scheduleCurrentShot();
+      }, ms);
+    }
+
+    function togglePlayback() {
+      if (state.playing) {
+        stopPlayback();
+        return;
+      }
+      const queue = getPlayableIndices();
+      if (queue.indexOf(state.currentPlayIdx) === -1) state.currentPlayIdx = queue[0];
+      state.playing = true;
+      const bgAudio = document.getElementById('customAudioEl');
+      if (bgAudio && state.customAudioUrl) {
+        bgAudio.volume = state.customAudioVol;
+        bgAudio.currentTime = 0;
+        bgAudio.play().catch(function () {});
+      }
+      renderPreviewFrame();
+      renderTimeline();
+      scheduleCurrentShot();
+    }
+
+    function jumpToShot(idx) {
+      if (idx < 0 || idx >= state.shots.length) return;
+      state.currentPlayIdx = idx;
+      renderPreviewFrame();
+      renderTimeline();
+      if (state.playing) scheduleCurrentShot();
+    }
+
+    // =========================================================
+    // 10. IN-BROWSER VIDEO STITCHER (Canvas + MediaRecorder)
+    // =========================================================
+    function getExportRig() {
+      if (state.exportRig) return state.exportRig;
+      const canvas = document.createElement('canvas');
+      const video = document.createElement('video');
+      video.playsInline = true;
+      video.preload = 'auto';
+      video.crossOrigin = 'anonymous';
+      let audioCtx = null;
+      let dest = null;
+      let sourceConnected = false;
+      try {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) {
+          audioCtx = new AC();
+          dest = audioCtx.createMediaStreamDestination();
+          const srcNode = audioCtx.createMediaElementSource(video);
+          srcNode.connect(dest);
+          sourceConnected = true;
+        }
+      } catch (err) {
+        sourceConnected = false;
+      }
+      state.exportRig = { canvas: canvas, video: video, audioCtx: audioCtx, dest: dest, sourceConnected: sourceConnected };
+      return state.exportRig;
+    }
+
+    function drawMediaCover(ctx, media, mw, mh, cw, ch) {
+      if (!mw || !mh) return;
+      const scale = Math.max(cw / mw, ch / mh);
+      const dw = mw * scale;
+      const dh = mh * scale;
+      const dx = (cw - dw) / 2;
+      const dy = (ch - dh) / 2;
+      ctx.drawImage(media, dx, dy, dw, dh);
+    }
+
+    function prepareExportVideoShot(videoEl, url, startAt) {
+      return new Promise(function (resolve) {
+        let done = false;
+        const finish = function () {
+          if (done) return;
+          done = true;
+          resolve();
+        };
+        videoEl.onseeked = finish;
+        videoEl.onerror = finish;
+        setTimeout(finish, 1800);
+
+        const doSeek = function () {
+          try {
+            const target = Math.max(0, Math.min(startAt, Math.max(0, (videoEl.duration || 4) - 0.1)));
+            if (Math.abs(videoEl.currentTime - target) < 0.05) finish();
+            else videoEl.currentTime = target;
+          } catch (e) { finish(); }
+        };
+
+        if (videoEl.dataset.exportSrc !== url) {
+          videoEl.src = url;
+          videoEl.dataset.exportSrc = url;
+          videoEl.onloadedmetadata = doSeek;
+          videoEl.load();
+        } else if (videoEl.readyState >= 1) {
+          doSeek();
+        } else {
+          videoEl.onloadedmetadata = doSeek;
+        }
+      });
+    }
+
+    function loadImgElement(src) {
+      return new Promise(function (resolve) {
+        const im = new Image();
+        im.onload = function () { resolve(im); };
+        im.onerror = function () { resolve(null); };
+        im.src = src;
+      });
+    }
+
+    async function exportStitchedVideo() {
+      if (state.isRenderingVideo) return;
+      if (typeof MediaRecorder === 'undefined') {
+        showToast('Browser នេះមិនគាំទ្រ MediaRecorder ទេ — សូមប្រើ FFmpeg Command!', '⚠️');
+        return;
+      }
+
+      stopPlayback();
+      state.isRenderingVideo = true;
+      state.cancelRenderRequested = false;
+
+      const btn = document.getElementById('btnExportVideo');
+      const btnCancel = document.getElementById('btnCancelRender');
+      const wrap = document.getElementById('exportProgressWrap');
+      const lbl = document.getElementById('exportProgressLabel');
+      const pctEl = document.getElementById('exportProgressPct');
+      const bar = document.getElementById('exportProgressBar');
+
+      btn.disabled = true;
+      btn.classList.add('opacity-60');
+      btnCancel.classList.remove('hidden');
+      wrap.classList.remove('hidden');
+
+      try {
+        const w = state.ratio === '16:9' ? 1280 : 720;
+        const h = state.ratio === '16:9' ? 720 : (state.ratio === '1:1' ? 720 : 1280);
+        const rig = getExportRig();
+        rig.canvas.width = w;
+        rig.canvas.height = h;
+        const ctx = rig.canvas.getContext('2d');
+        if (rig.audioCtx && rig.audioCtx.state === 'suspended') {
+          await rig.audioCtx.resume().catch(function () {});
+        }
+        rig.video.muted = !state.useVideoAudio;
+
+        const canvasStream = rig.canvas.captureStream(30);
+        const tracks = canvasStream.getVideoTracks().slice();
+        if (state.useVideoAudio && rig.sourceConnected && rig.dest) {
+          rig.dest.stream.getAudioTracks().forEach(function (t) { tracks.push(t); });
+        }
+        const combinedStream = new MediaStream(tracks);
+        let bgAudioEl = null;
+        let bgAudioSrc = null;
+        if (state.customAudioUrl && rig.audioCtx && rig.dest) {
+          try {
+            bgAudioEl = new Audio(state.customAudioUrl);
+            bgAudioEl.loop = true;
+            bgAudioEl.volume = state.customAudioVol;
+            bgAudioSrc = rig.audioCtx.createMediaElementSource(bgAudioEl);
+            bgAudioSrc.connect(rig.dest);
+            await bgAudioEl.play().catch(function () {});
+            if (!state.useVideoAudio || !rig.sourceConnected) {
+              rig.dest.stream.getAudioTracks().forEach(function (t) {
+                if (tracks.indexOf(t) === -1) combinedStream.addTrack(t);
+              });
+            }
+          } catch (bgErr) {}
+        }
+
+        const candidates = [
+          'video/mp4;codecs=avc1.42E01E,mp4a.40.2',
+          'video/mp4',
+          'video/webm;codecs=vp9,opus',
+          'video/webm;codecs=vp8,opus',
+          'video/webm'
+        ];
+        let mimeType = '';
+        if (typeof MediaRecorder.isTypeSupported === 'function') {
+          mimeType = candidates.find(function (t) { return MediaRecorder.isTypeSupported(t); }) || '';
+        }
+
+        const chunks = [];
+        let recorder;
+        try {
+          recorder = mimeType
+            ? new MediaRecorder(combinedStream, { mimeType: mimeType, videoBitsPerSecond: 3500000 })
+            : new MediaRecorder(combinedStream);
+        } catch (recErr) {
+          recorder = new MediaRecorder(combinedStream);
+          mimeType = recorder.mimeType || '';
+        }
+
+        recorder.ondataavailable = function (ev) {
+          if (ev.data && ev.data.size > 0) chunks.push(ev.data);
+        };
+        const stopPromise = new Promise(function (resolve) {
+          recorder.onstop = resolve;
+          recorder.onerror = resolve;
+        });
+        recorder.start(200);
+
+        const hasAnyVideo = getUploadedVideoCount() > 0;
+        const renderQueue = [];
+        for (let i = 0; i < state.shots.length; i++) {
+          if (hasAnyVideo && state.skipMissingVideos && !state.customShotVideos[i]) continue;
+          renderQueue.push(i);
+        }
+
+        if (!renderQueue.length) {
+          throw new Error('គ្មានប្លង់សម្រាប់ផ្គុំទេ');
+        }
+
+        for (let qIdx = 0; qIdx < renderQueue.length; qIdx++) {
+          if (state.cancelRenderRequested) break;
+          const i = renderQueue[qIdx];
+          const shot = state.shots[i];
+          const vObj = state.customShotVideos[i];
+          const trimStart = vObj ? Math.max(0, parseFloat(vObj.trimStart) || 0) : 0;
+          const clipDurSec = getEffectiveShotDuration(i);
+          const durMs = Math.max(400, clipDurSec * 1000);
+          const imgSrc = state.customShotImages[i] || state.slicedPanels[i];
+
+          lbl.textContent = `កំពុងផ្គុំ S${String(i + 1).padStart(2, '0')} (${qIdx + 1}/${renderQueue.length}) • ${clipDurSec.toFixed(1)}s...`;
+          const pct = Math.round((qIdx / renderQueue.length) * 100);
+          pctEl.textContent = pct + '%';
+          bar.style.width = pct + '%';
+
+          if (vObj && vObj.url) {
+            await prepareExportVideoShot(rig.video, vObj.url, trimStart);
+            try { await rig.video.play(); } catch (e) {}
+            const startT = performance.now();
+            while (!state.cancelRenderRequested) {
+              const elapsed = performance.now() - startT;
+              ctx.fillStyle = '#000';
+              ctx.fillRect(0, 0, w, h);
+              drawMediaCover(ctx, rig.video, rig.video.videoWidth, rig.video.videoHeight, w, h);
+              if (elapsed >= durMs || (rig.video.ended && elapsed > 300)) break;
+              await new Promise(function (r) { setTimeout(r, 25); });
+            }
+            try { rig.video.pause(); } catch (e) {}
+          } else {
+            const imgEl = imgSrc ? await loadImgElement(imgSrc) : null;
+            const startT = performance.now();
+            const motionType = i % 4;
+            while (!state.cancelRenderRequested) {
+              const elapsed = performance.now() - startT;
+              const progress = Math.min(1, elapsed / durMs);
+              ctx.fillStyle = '#1E1510';
+              ctx.fillRect(0, 0, w, h);
+              if (imgEl) {
+                // Smooth Ken Burns Zoom/Pan motion so still images feel alive
+                let scale = 1.0;
+                let tx = 0;
+                let ty = 0;
+                if (motionType === 0) {
+                  scale = 1.0 + 0.12 * progress;
+                  tx = -0.01 * w * progress;
+                } else if (motionType === 1) {
+                  scale = 1.12;
+                  tx = (-0.03 + 0.06 * progress) * w;
+                } else if (motionType === 2) {
+                  scale = 1.12 - 0.12 * progress;
+                  ty = -0.01 * h * (1 - progress);
+                } else {
+                  scale = 1.12;
+                  tx = (0.03 - 0.06 * progress) * w;
+                }
+                ctx.save();
+                ctx.globalAlpha = progress < 0.12 ? (0.3 + 0.7 * (progress / 0.12)) : 1.0;
+                ctx.translate(w / 2 + tx, h / 2 + ty);
+                ctx.scale(scale, scale);
+                ctx.translate(-w / 2, -h / 2);
+                drawMediaCover(ctx, imgEl, imgEl.naturalWidth, imgEl.naturalHeight, w, h);
+                ctx.restore();
+              } else {
+                // Draw clean labeled card when no media uploaded for this shot
+                const grad = ctx.createLinearGradient(0, 0, 0, h);
+                grad.addColorStop(0, '#EBA93E');
+                grad.addColorStop(1, '#5D3620');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = 'bold 42px sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('S' + String(i + 1).padStart(2, '0'), w / 2, h / 2 - 20);
+                ctx.font = '24px sans-serif';
+                ctx.fillText(shot.camera, w / 2, h / 2 + 24);
+              }
+              if (elapsed >= durMs) break;
+              await new Promise(function (r) { setTimeout(r, 33); });
+            }
+          }
+        }
+
+        recorder.stop();
+        await stopPromise;
+        if (bgAudioEl) {
+          try { bgAudioEl.pause(); bgAudioEl.src = ''; } catch (e) {}
+        }
+        if (bgAudioSrc) {
+          try { bgAudioSrc.disconnect(); } catch (e) {}
+        }
+
+        if (!state.cancelRenderRequested && chunks.length) {
+          const finalType = mimeType || 'video/webm';
+          const ext = finalType.indexOf('mp4') !== -1 ? 'mp4' : 'webm';
+          const blob = new Blob(chunks, { type: finalType });
+          const outUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = outUrl;
+          a.download = slugify(state.titleEn) + '_final_asmr.' + ext;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(outUrl); }, 2000);
+          pctEl.textContent = '100%';
+          bar.style.width = '100%';
+          lbl.textContent = 'រួចរាល់! ទាញយក .' + ext + ' ជោគជ័យ';
+          showToast('ផ្គុំ & ទាញយកវីដេអូ .' + ext + ' រួចរាល់!', '🎉');
+        } else if (state.cancelRenderRequested) {
+          lbl.textContent = 'បានបញ្ឈប់ការផ្គុំ';
+          showToast('បានបញ្ឈប់ការផ្គុំវីដេអូ', '⏹');
+        }
+      } catch (err) {
+        lbl.textContent = 'មានកំហុស — សូមសាកប្រើ FFmpeg Command';
+        showToast('មិនអាចផ្គុំក្នុង Browser បានទេ សាកប្រើ FFmpeg!', '⚠️');
+      } finally {
+        state.isRenderingVideo = false;
+        btn.disabled = false;
+        btn.classList.remove('opacity-60');
+        btnCancel.classList.add('hidden');
+      }
+    }
+
+    // =========================================================
+    // 11. NAVIGATION, PRESET LOADING & MODAL CONTROLS
+    // =========================================================
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(function (panel) {
+        panel.classList.toggle('hidden', panel.id !== 'tab-' + tabName);
+      });
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        const active = btn.dataset.tab === tabName;
+        btn.className = active
+          ? 'tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold transition min-h-[42px] bg-white dark:bg-espresso-800 shadow-sm text-espresso-900 dark:text-cream-50'
+          : 'tab-btn py-2.5 px-2 rounded-xl text-xs font-extrabold transition min-h-[42px] opacity-70 hover:opacity-100';
+      });
+      document.querySelectorAll('[data-jump-tab]').forEach(function (btn) {
+        const t = btn.dataset.jumpTab;
+        if (t === 'config' || btn.dataset.keepStyle === 'true') return;
+        const active = t === tabName;
+        btn.className = active
+          ? 'py-1.5 px-1 rounded-lg text-[10px] font-extrabold bg-terracotta-500 text-white shadow-sm transition text-center truncate'
+          : 'py-1.5 px-1 rounded-lg text-[10px] font-bold bg-cream-100 dark:bg-espresso-800 text-espresso-900 dark:text-cream-100 border border-cream-300 dark:border-espresso-700 transition text-center truncate';
+      });
+      if (tabName === 'preview') {
+        renderPreviewFrame();
+        renderTimeline();
+      } else if (tabName === 'export') {
+        renderExport();
+      }
+    }
+
+    function applyFormToState() {
+      state.titleKm = document.getElementById('inputTitleKm').value.trim() || state.titleKm;
+      state.titleEn = document.getElementById('inputTitleEn').value.trim() || state.titleEn;
+      state.ratio = document.getElementById('selectRatio').value || '9:16';
+      state.shotCount = parseInt(document.getElementById('selectShotCount').value, 10) || 16;
+      state.lighting = document.getElementById('inputLighting').value.trim() || state.lighting;
+      state.character = document.getElementById('inputCharacter').value.trim() || state.character;
+      state.setting = document.getElementById('inputSetting').value.trim() || state.setting;
+      state.style = document.getElementById('inputStyle').value.trim() || state.style;
+      state.props = document.getElementById('inputProps').value.trim() || state.props;
+      state.axisLock = document.getElementById('selectAxisLock').value || 'cook_left';
+      state.tightFramingLock = Boolean(document.getElementById('chkTightFraming').checked);
+      state.phaseLock = Boolean(document.getElementById('chkPhaseLock').checked);
+    }
+
+    function loadPreset(presetId) {
+      const p = PRESETS.find(function (item) { return item.id === presetId; });
+      if (!p) return;
+      stopPlayback();
+      state.titleKm = p.titleKm;
+      state.titleEn = p.titleEn;
+      state.mode = p.mode;
+      state.ratio = p.ratio;
+      state.lighting = p.lighting;
+      state.character = p.character;
+      state.setting = p.setting;
+      state.props = p.props;
+      state.style = p.style;
+      state.shotCount = p.shotCount;
+      state.shots = buildShotTemplates(p.mode, p.titleKm, p.props, p.titleEn).slice(0, p.shotCount);
+      state.currentPlayIdx = 0;
+      renderAll();
+      showToast('បានផ្ទុកគំរូ៖ ' + p.shortLabel, p.emoji);
+    }
+
+    function regenerateShots() {
+      applyFormToState();
+      state.shots = buildShotTemplates(state.mode, state.titleKm, state.props, state.titleEn).slice(0, state.shotCount);
+      state.currentPlayIdx = 0;
+      renderAll();
+      showToast('បានបង្កើត ' + state.shots.length + ' ប្លង់ឡើងវិញ!', '🔄');
+    }
+
+    function pickDifferent(list, currentVal) {
+      if (!list || !list.length) return null;
+      if (list.length === 1) return list[0];
+      const pool = list.filter(function (item) {
+        const val = typeof item === 'string' ? item : (item.value !== undefined ? item.value : item.titleEn);
+        return val !== currentVal;
+      });
+      const source = pool.length ? pool : list;
+      return source[Math.floor(Math.random() * source.length)];
+    }
+
+    function randomizeFullStory() {
+      stopPlayback();
+      const allTopics = PRESETS.concat(EXTRA_RANDOM_TOPICS);
+      const topic = pickDifferent(allTopics, state.titleEn) || PRESETS[0];
+      const lighting = pickDifferent(LIGHTING_OPTIONS, state.lighting) || LIGHTING_OPTIONS[0];
+      const character = pickDifferent(CHARACTER_OPTIONS, state.character) || CHARACTER_OPTIONS[0];
+      const setting = pickDifferent(SETTING_OPTIONS, state.setting) || SETTING_OPTIONS[0];
+      const style = pickDifferent(STYLE_OPTIONS, state.style) || STYLE_OPTIONS[0];
+      const axis = pickDifferent(['cook_left', 'cook_right', 'front_hands'], state.axisLock) || 'cook_left';
+
+      state.titleKm = topic.titleKm;
+      state.titleEn = topic.titleEn;
+      state.mode = topic.mode;
+      state.props = topic.props;
+      state.lighting = lighting.value;
+      state.character = character.value;
+      state.setting = setting.value;
+      state.style = style.value;
+      state.axisLock = axis;
+      state.shots = buildShotTemplates(state.mode, state.titleKm, state.props, state.titleEn).slice(0, state.shotCount);
+      state.currentPlayIdx = 0;
+      renderAll();
+      showToast('🎲 ចៃដន្យ៖ ' + topic.titleKm, '✨');
+    }
+
+    function randomizeStyleOnly() {
+      const lighting = pickDifferent(LIGHTING_OPTIONS, state.lighting) || LIGHTING_OPTIONS[0];
+      const character = pickDifferent(CHARACTER_OPTIONS, state.character) || CHARACTER_OPTIONS[0];
+      const setting = pickDifferent(SETTING_OPTIONS, state.setting) || SETTING_OPTIONS[0];
+      const style = pickDifferent(STYLE_OPTIONS, state.style) || STYLE_OPTIONS[0];
+      const axis = pickDifferent(['cook_left', 'cook_right', 'front_hands'], state.axisLock) || 'cook_left';
+
+      state.lighting = lighting.value;
+      state.character = character.value;
+      state.setting = setting.value;
+      state.style = style.value;
+      state.axisLock = axis;
+      syncFormFromState();
+      renderMasterGrid();
+      renderShotsList();
+      renderPreviewFrame();
+      renderExport();
+      showToast('🎲 ប្ដូរស្ទីលថ្មី៖ ' + lighting.label.split(' ')[0] + ' ' + style.label.split(' ')[0], '🎨');
+    }
+
+    function randomizeSingleField(kind) {
+      if (kind === 'axis') {
+        state.axisLock = pickDifferent(['cook_left', 'cook_right', 'front_hands'], state.axisLock);
+        syncFormFromState();
+        renderMasterGrid();
+        renderShotsList();
+        renderExport();
+        showToast('🎲 ' + getAxisSpec(state.axisLock).shortBadge, '🧭');
+        return;
+      }
+      const map = {
+        lighting: { list: LIGHTING_OPTIONS, key: 'lighting', toast: '🎲 ពន្លឺថ្មី!' },
+        character: { list: CHARACTER_OPTIONS, key: 'character', toast: '🎲 តួអង្គថ្មី!' },
+        setting: { list: SETTING_OPTIONS, key: 'setting', toast: '🎲 ទីតាំងថ្មី!' },
+        style: { list: STYLE_OPTIONS, key: 'style', toast: '🎲 រចនាបថថ្មី!' }
+      };
+      const cfg = map[kind];
+      if (!cfg) return;
+      const picked = pickDifferent(cfg.list, state[cfg.key]);
+      if (!picked) return;
+      state[cfg.key] = picked.value;
+      syncFormFromState();
+      renderMasterGrid();
+      renderShotsList();
+      renderPreviewFrame();
+      renderExport();
+      showToast(cfg.toast + ' ' + picked.label, '✨');
+    }
+
+    function openEditModal(idx) {
+      const s = state.shots[idx];
+      if (!s) return;
+      state.editingIdx = idx;
+      document.getElementById('modalTitle').textContent = 'កែប្រែប្លង់ S' + String(idx + 1).padStart(2, '0');
+      document.getElementById('modalActionKm').value = s.actionKm || '';
+      document.getElementById('modalActionEn').value = s.actionEn || '';
+      document.getElementById('modalCamera').value = s.camera || 'CLOSE-UP';
+      document.getElementById('modalDuration').value = (parseFloat(s.dur) || 4.0).toFixed(1);
+      document.getElementById('modalIcon').value = s.icon || 'hero';
+      document.getElementById('modalSfx').value = s.sfx || '';
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+
+    function closeEditModal() {
+      state.editingIdx = -1;
+      document.getElementById('editModal').classList.add('hidden');
+    }
+
+    function saveEditModal() {
+      const idx = state.editingIdx;
+      const s = state.shots[idx];
+      if (!s) { closeEditModal(); return; }
+      s.actionKm = document.getElementById('modalActionKm').value.trim() || s.actionKm;
+      s.actionEn = document.getElementById('modalActionEn').value.trim() || s.actionEn;
+      s.camera = document.getElementById('modalCamera').value || 'CLOSE-UP';
+      s.dur = Math.max(0.6, Math.min(15, parseFloat(document.getElementById('modalDuration').value) || 4.0));
+      s.icon = document.getElementById('modalIcon').value || 'hero';
+      s.sfx = document.getElementById('modalSfx').value.trim() || s.sfx;
+      closeEditModal();
+      renderAll();
+      showToast('បានរក្សាទុកការកែប្រែ S' + String(idx + 1).padStart(2, '0'), '💾');
+    }
+
+    function deleteEditingShot() {
+      const idx = state.editingIdx;
+      if (state.shots.length <= 1) {
+        showToast('ត្រូវរក្សាទុកយ៉ាងហោចណាស់ 1 ប្លង់!', '⚠️');
+        return;
+      }
+      revokeVideoAt(idx);
+      state.shots.splice(idx, 1);
+      // Shift video & image maps down cleanly
+      const newVids = {};
+      const newImgs = {};
+      Object.keys(state.customShotVideos).forEach(function (k) {
+        const ki = parseInt(k, 10);
+        if (ki < idx) newVids[ki] = state.customShotVideos[k];
+        else if (ki > idx) newVids[ki - 1] = state.customShotVideos[k];
+      });
+      Object.keys(state.customShotImages).forEach(function (k) {
+        const ki = parseInt(k, 10);
+        if (ki < idx) newImgs[ki] = state.customShotImages[k];
+        else if (ki > idx) newImgs[ki - 1] = state.customShotImages[k];
+      });
+      state.customShotVideos = newVids;
+      state.customShotImages = newImgs;
+      state.shotCount = state.shots.length;
+      if (state.currentPlayIdx >= state.shots.length) state.currentPlayIdx = state.shots.length - 1;
+      closeEditModal();
+      renderAll();
+      showToast('បានលុបប្លង់រួចរាល់', '🗑');
+    }
+
+    // =========================================================
+    // 12. THEME & EVENT BINDINGS
+    // =========================================================
+    function initTheme() {
+      let preferDark = false;
+      try {
+        const saved = localStorage.getItem('kcs_theme');
+        if (saved === 'dark') preferDark = true;
+        else if (saved === 'light') preferDark = false;
+        else preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      } catch (e) {}
+      document.documentElement.classList.toggle('dark', preferDark);
+      document.getElementById('btnToggleTheme').textContent = preferDark ? '☀️' : '🌙';
+    }
+
+    function bindEvents() {
+      // Theme toggle
+      document.getElementById('btnToggleTheme').addEventListener('click', function () {
+        const isDark = document.documentElement.classList.toggle('dark');
+        this.textContent = isDark ? '☀️' : '🌙';
+        try { localStorage.setItem('kcs_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      // Mode buttons
+      document.getElementById('btnModeAsmr').addEventListener('click', function () {
+        state.mode = 'asmr';
+        syncFormFromState();
+        renderExport();
+        renderPreviewFrame();
+      });
+      document.getElementById('btnModeHealing').addEventListener('click', function () {
+        state.mode = 'healing';
+        syncFormFromState();
+        renderExport();
+        renderPreviewFrame();
+      });
+
+      // Live form listeners
+      ['inputTitleKm', 'inputTitleEn', 'inputLighting', 'inputCharacter', 'inputSetting', 'inputStyle', 'inputProps'].forEach(function (id) {
+        document.getElementById(id).addEventListener('input', function () {
+          applyFormToState();
+          syncPresetSelect('selectLightingPreset', LIGHTING_OPTIONS, state.lighting);
+          syncPresetSelect('selectCharacterPreset', CHARACTER_OPTIONS, state.character);
+          syncPresetSelect('selectSettingPreset', SETTING_OPTIONS, state.setting);
+          syncPresetSelect('selectStylePreset', STYLE_OPTIONS, state.style);
+          renderMasterGrid();
+          renderShotsList();
+          renderExport();
+        });
+      });
+
+      // Quick dropdown preset selectors
+      [
+        { selId: 'selectLightingPreset', key: 'lighting' },
+        { selId: 'selectCharacterPreset', key: 'character' },
+        { selId: 'selectSettingPreset', key: 'setting' },
+        { selId: 'selectStylePreset', key: 'style' }
+      ].forEach(function (cfg) {
+        document.getElementById(cfg.selId).addEventListener('change', function (e) {
+          if (!e.target.value) return;
+          state[cfg.key] = e.target.value;
+          syncFormFromState();
+          renderMasterGrid();
+          renderShotsList();
+          renderPreviewFrame();
+          renderExport();
+        });
+      });
+
+      // Randomize buttons (full story, style only, and per-field)
+      const bindClick = function (id, fn) {
+        const el = document.getElementById(id);
+        if (el) el.addEventListener('click', fn);
+      };
+      bindClick('btnRandomAll', randomizeFullStory);
+      bindClick('btnRandomStyleOnly', randomizeStyleOnly);
+      bindClick('btnRandomAxis', function () { randomizeSingleField('axis'); });
+      bindClick('btnRandomLighting', function () { randomizeSingleField('lighting'); });
+      bindClick('btnRandomCharacter', function () { randomizeSingleField('character'); });
+      bindClick('btnRandomSetting', function () { randomizeSingleField('setting'); });
+      bindClick('btnRandomStylePreset', function () { randomizeSingleField('style'); });
+      document.getElementById('selectRatio').addEventListener('change', function () {
+        applyFormToState();
+        syncFormFromState();
+        renderShotsList();
+        renderPreviewFrame();
+        renderTimeline();
+      });
+      document.getElementById('selectAxisLock').addEventListener('change', function () {
+        applyFormToState();
+        syncFormFromState();
+        renderMasterGrid();
+        renderShotsList();
+        renderExport();
+        showToast('បានចាក់សោទិសដៅ៖ ' + getAxisSpec(state.axisLock).shortBadge, '🧭');
+      });
+      document.getElementById('chkTightFraming').addEventListener('change', function () {
+        applyFormToState();
+        renderShotsList();
+        renderExport();
+        showToast(state.tightFramingLock ? 'បើក Tight Close-Up/Macro!' : 'បិទ Tight Framing', '🔍');
+      });
+      document.getElementById('chkPhaseLock').addEventListener('change', function () {
+        applyFormToState();
+        renderShotsList();
+        renderExport();
+        showToast(state.phaseLock ? 'បើកការញែកដំណាក់កាលគ្រឿង!' : 'បិទ Phase Lock', '🛡');
+      });
+      document.getElementById('selectShotCount').addEventListener('change', regenerateShots);
+      document.getElementById('btnRegenerate').addEventListener('click', regenerateShots);
+
+      // Tabs
+      document.querySelectorAll('.tab-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          switchTab(btn.dataset.tab);
+        });
+      });
+
+      // Mobile Quick-Jump Nav Bar & Direct Step Buttons
+      document.querySelectorAll('[data-jump-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const targetTab = btn.dataset.jumpTab;
+          if (targetTab === 'config') {
+            const cfg = document.getElementById('configSection');
+            if (cfg) cfg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            return;
+          }
+          switchTab(targetTab);
+          const ws = document.getElementById('workspaceSection');
+          if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
+
+      // Filter chips
+      document.querySelectorAll('.filter-chip').forEach(function (chip) {
+        chip.addEventListener('click', function () {
+          state.shotFilter = chip.dataset.filter;
+          document.querySelectorAll('.filter-chip').forEach(function (c) {
+            const active = c.dataset.filter === state.shotFilter;
+            c.className = active
+              ? 'filter-chip px-3 py-1.5 rounded-full text-[11px] font-bold bg-terracotta-500 text-white transition'
+              : 'filter-chip px-3 py-1.5 rounded-full text-[11px] font-bold bg-cream-200 dark:bg-espresso-800 transition';
+          });
+          renderShotsList();
+        });
+      });
+
+      // Add shot
+      document.getElementById('btnAddShot').addEventListener('click', function () {
+        ensureShotCapacity(state.shots.length + 1);
+        renderAll();
+        showToast('បានបន្ថែមប្លង់ S' + String(state.shots.length).padStart(2, '0'), '＋');
+      });
+
+      // Preview controls
+      document.getElementById('btnPlayToggle').addEventListener('click', togglePlayback);
+      document.getElementById('btnStopPlay').addEventListener('click', function () {
+        stopPlayback();
+        const queue = getPlayableIndices();
+        state.currentPlayIdx = queue[0];
+        renderPreviewFrame();
+        renderTimeline();
+      });
+      document.getElementById('btnPrevShot').addEventListener('click', function () {
+        const queue = getPlayableIndices();
+        const pos = queue.indexOf(state.currentPlayIdx);
+        const prev = pos > 0 ? queue[pos - 1] : queue[queue.length - 1];
+        jumpToShot(prev);
+      });
+      document.getElementById('btnNextShot').addEventListener('click', function () {
+        const queue = getPlayableIndices();
+        const pos = queue.indexOf(state.currentPlayIdx);
+        const next = (pos >= 0 && pos + 1 < queue.length) ? queue[pos + 1] : queue[0];
+        jumpToShot(next);
+      });
+
+      // Preview checkboxes
+      document.getElementById('chkFullClip').addEventListener('change', function (e) {
+        state.useFullClipDuration = e.target.checked;
+        syncFormFromState();
+        renderStats();
+        renderMasterGrid();
+        renderShotsList();
+        renderPreviewFrame();
+        renderTimeline();
+        renderExport();
+      });
+      document.getElementById('chkSkipMissing').addEventListener('change', function (e) {
+        state.skipMissingVideos = e.target.checked;
+        renderStats();
+        renderMissingAlert();
+        renderShotsList();
+        renderTimeline();
+        renderExport();
+      });
+      document.getElementById('chkUseVideoAudio').addEventListener('change', function (e) {
+        state.useVideoAudio = e.target.checked;
+        renderPreviewFrame();
+      });
+      document.getElementById('chkHidePreviewText').addEventListener('change', function (e) {
+        state.hidePreviewText = e.target.checked;
+        renderPreviewFrame();
+      });
+
+      // Custom Audio Track Upload & Controls
+      const inpCustomAudio = document.getElementById('inputCustomAudio');
+      if (inpCustomAudio) {
+        inpCustomAudio.addEventListener('change', function () {
+          const file = inpCustomAudio.files && inpCustomAudio.files[0];
+          if (!file) return;
+          if (state.customAudioUrl) {
+            try { URL.revokeObjectURL(state.customAudioUrl); } catch (e) {}
+          }
+          state.customAudioUrl = URL.createObjectURL(file);
+          state.customAudioName = file.name;
+          const el = document.getElementById('customAudioEl');
+          if (el) {
+            el.src = state.customAudioUrl;
+            el.volume = state.customAudioVol;
+          }
+          document.getElementById('customAudioName').textContent = file.name;
+          document.getElementById('btnClearCustomAudio').classList.remove('hidden');
+          document.getElementById('ffmpegCommandText').textContent = buildFfmpegCommand();
+          showToast('បានដាក់សំឡេង៖ ' + file.name, '🎵');
+        });
+      }
+      bindClick('btnClearCustomAudio', function () {
+        if (state.customAudioUrl) {
+          try { URL.revokeObjectURL(state.customAudioUrl); } catch (e) {}
+        }
+        state.customAudioUrl = null;
+        state.customAudioName = '';
+        const el = document.getElementById('customAudioEl');
+        if (el) { el.pause(); el.src = ''; }
+        document.getElementById('customAudioName').textContent = 'មិនទាន់មានសំឡេងទេ';
+        document.getElementById('btnClearCustomAudio').classList.add('hidden');
+        document.getElementById('ffmpegCommandText').textContent = buildFfmpegCommand();
+        showToast('បានដកសំឡេងផ្ទាល់ខ្លួន', '🗑');
+      });
+      const sliderAudioVol = document.getElementById('sliderAudioVol');
+      if (sliderAudioVol) {
+        sliderAudioVol.addEventListener('input', function (e) {
+          state.customAudioVol = parseFloat(e.target.value) || 0;
+          document.getElementById('audioVolLabel').textContent = Math.round(state.customAudioVol * 100) + '%';
+          const el = document.getElementById('customAudioEl');
+          if (el) el.volume = state.customAudioVol;
+          document.getElementById('ffmpegCommandText').textContent = buildFfmpegCommand();
+        });
+      }
+
+      // Stitcher & FFmpeg Copy
+      document.getElementById('btnExportVideo').addEventListener('click', exportStitchedVideo);
+      document.getElementById('btnCancelRender').addEventListener('click', function () {
+        state.cancelRenderRequested = true;
+      });
+      document.getElementById('btnCopyFfmpeg').addEventListener('click', function () {
+        copyText(buildFfmpegCommand(), 'FFmpeg Command');
+      });
+
+      // Master 4x4 Grid Prompt & Copy All Prompts
+      bindClick('btnCopyGridPrompt', function () {
+        copyText(buildMasterGridPrompt(), 'Master 4×4 Grid Prompt');
+      });
+      bindClick('btnCopyAllKeyframes', function () {
+        const allKf = state.shots.map(function (s, i) {
+          return 'S' + String(i + 1).padStart(2, '0') + ': ' + buildKeyframePrompt(s, i);
+        }).join('\n\n');
+        copyText(allKf, 'Keyframes ទាំងអស់');
+      });
+      bindClick('btnCopyAllFlow', function () {
+        const allFl = state.shots.map(function (s, i) {
+          return 'S' + String(i + 1).padStart(2, '0') + ': ' + buildFlowPrompt(s);
+        }).join('\n\n');
+        copyText(allFl, 'Flow Prompts ទាំងអស់');
+      });
+
+      // Master 4x4 Grid Image Upload, Slice & Trim
+      const inpGrid = document.getElementById('inputGridImage');
+      if (inpGrid) {
+        inpGrid.addEventListener('change', function () {
+          if (inpGrid.files && inpGrid.files[0]) handleGridFile(inpGrid.files[0]);
+        });
+      }
+      bindClick('btnDownloadAllSlices', downloadAllSlicedPanels);
+      bindClick('btnClearGridImage', function () {
+        state.masterGridImageDataUrl = null;
+        state.slicedPanels = [];
+        document.getElementById('btnDownloadAllSlices').classList.add('hidden');
+        document.getElementById('btnClearGridImage').classList.add('hidden');
+        document.getElementById('gridTrimBar').classList.add('hidden');
+        renderMasterGrid();
+        renderShotsList();
+        renderPreviewFrame();
+        showToast('បានដករូប 4×4 រួចរាល់', '🗑');
+      });
+      const sliderTrim = document.getElementById('sliderGridTrim');
+      if (sliderTrim) {
+        sliderTrim.addEventListener('input', function (e) {
+          state.sliceTrimPct = parseFloat(e.target.value) || 0;
+          const valEl = document.getElementById('gridTrimVal');
+          if (valEl) valEl.textContent = state.sliceTrimPct.toFixed(2) + '%';
+          if (state.masterGridImageDataUrl) {
+            sliceMasterGridFromDataUrl(state.masterGridImageDataUrl, state.sliceTrimPct);
+          }
+        });
+      }
+
+      // Bulk Video Upload & Clear All
+      const inpBulk = document.getElementById('inputBulkVideos');
+      if (inpBulk) {
+        inpBulk.addEventListener('change', function () {
+          if (inpBulk.files && inpBulk.files.length) handleBulkVideoFiles(inpBulk.files);
+          inpBulk.value = '';
+        });
+      }
+      bindClick('btnClearAllVideos', function () {
+        Object.keys(state.customShotVideos).forEach(function (k) {
+          revokeVideoAt(parseInt(k, 10));
+        });
+        renderStats();
+        renderMissingAlert();
+        renderMasterGrid();
+        renderShotsList();
+        renderPreviewFrame();
+        renderTimeline();
+        renderExport();
+        showToast('បានដកវីដេអូទាំងអស់', '🗑');
+      });
+
+      // Quick Duration Row (Full Clip / 1.5s / 2.5s / 4.0s)
+      bindClick('btnFullClipQuick', function () {
+        state.useFullClipDuration = !state.useFullClipDuration;
+        syncFormFromState();
+        renderStats();
+        renderMasterGrid();
+        renderShotsList();
+        renderPreviewFrame();
+        renderTimeline();
+        renderExport();
+      });
+      document.querySelectorAll('[data-set-all-dur]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const d = parseFloat(btn.dataset.setAllDur) || 4.0;
+          state.useFullClipDuration = false;
+          state.shots.forEach(function (s) { s.dur = d; });
+          syncFormFromState();
+          renderStats();
+          renderMasterGrid();
+          renderShotsList();
+          renderPreviewFrame();
+          renderTimeline();
+          renderExport();
+          showToast('កំណត់ប្រវែង ' + d.toFixed(1) + 's គ្រប់ប្លង់!', '⏱');
+        });
+      });
+
+      // Publish & Downloads
+      document.getElementById('btnCopyPublish').addEventListener('click', function () {
+        copyText(buildPublishPack(), 'Caption & Hashtags');
+      });
+      document.querySelectorAll('.dl-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const type = btn.dataset.dl;
+          const slug = slugify(state.titleEn);
+          if (type === 'prompts') downloadTextFile(slug + '_prompts.md', buildPromptsMarkdown());
+          else if (type === 'csv') downloadTextFile(slug + '_edit_timeline.csv', buildTimelineCsv());
+          else if (type === 'grid') downloadTextFile(slug + '_grid_prompt.txt', buildMasterGridPrompt());
+          else if (type === 'publish') downloadTextFile(slug + '_publish_pack.txt', buildPublishPack());
+          else if (type === 'skill') downloadTextFile('SKILL.md', buildNewSkillMd());
+        });
+      });
+
+      // Edit Modal controls
+      document.getElementById('btnCloseModal').addEventListener('click', closeEditModal);
+      document.getElementById('btnCancelModal').addEventListener('click', closeEditModal);
+      document.getElementById('btnSaveModal').addEventListener('click', saveEditModal);
+      document.getElementById('btnDeleteShot').addEventListener('click', deleteEditingShot);
+      document.getElementById('editModal').addEventListener('click', function (e) {
+        if (e.target === this) closeEditModal();
+      });
+      document.querySelectorAll('[data-modal-dur]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.getElementById('modalDuration').value = btn.dataset.modalDur;
+        });
+      });
+      document.getElementById('btnModalUseFullDur').addEventListener('click', function () {
+        const vObj = state.customShotVideos[state.editingIdx];
+        if (vObj && vObj.duration > 0) {
+          const st = Math.max(0, parseFloat(vObj.trimStart) || 0);
+          document.getElementById('modalDuration').value = Math.max(0.6, vObj.duration - st).toFixed(1);
+        } else {
+          document.getElementById('modalDuration').value = '4.0';
+        }
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') closeEditModal();
+      });
+    }
+
+    // =========================================================
+    // 13. SAFE STARTUP INITIALIZATION
+    // =========================================================
+    function initApp() {
+      try {
+        initTheme();
+        populateOptionSelects();
+        renderPresets();
+        bindEvents();
+        renderAll();
+      } catch (err) {
+        showToast('កំហុសពេលបើកកម្មវិធី: ' + (err && err.message ? err.message : 'Unknown'), '⚠️');
+      }
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initApp);
+    } else {
+      initApp();
+    }
+  })();
+  </script>
+</body>
+</html>
